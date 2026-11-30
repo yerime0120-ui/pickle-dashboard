@@ -1,0 +1,27 @@
+{
+  "name": "AI 비서실 · 현황판",
+  "short_name": "비서실",
+  "description": "오늘 날씨와 무료 문화공간, 추적 중인 시세, 진행 중인 프로젝트를 한 화면에서 보는 개인 현황판.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#06070b",
+  "theme_color": "#06070b",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "아파트 경매 계산기", "url": "./auction-calculator/" },
+    { "name": "쇼츠메이커", "url": "./shorts-maker/" },
+    { "name": "바어브랩 소개", "url": "./landing-page/" }
+  ]
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 비서실 · 현황판</title>
+<meta name="description" content="오늘 날씨와 문화공간, 추적 중인 시세, 진행 중인 프로젝트를 한 화면에서 보는 개인 현황판.">
+<meta name="theme-color" content="#06070b">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="비서실">
+<meta name="application-name" content="AI 비서실">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="AI 비서실 · 현황판">
+<meta property="og:description" content="오늘 날씨·문화공간·시세·프로젝트 진행 상황을 한 화면에.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brandtext">
+      <strong>AI 비서실</strong>
+      <small id="brandSub">현황판</small>
+    </span>
+  </div>
+  <div class="topactions">
+    <span class="netpill" id="netPill" hidden>오프라인</span>
+    <button class="iconbtn" id="refreshBtn" type="button" aria-label="데이터 새로고침" title="새로고침">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.6 6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 5.5V11h-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="iconbtn" id="installBtn" type="button" aria-label="홈 화면에 추가 안내" title="홈 화면에 추가">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <p class="eyebrow" id="todayLine">오늘</p>
+    <h1 id="heroTitle">현황판을 불러오는 중…</h1>
+    <p class="herosub" id="heroSub">&nbsp;</p>
+  </section>
+
+  <section class="grid2" aria-labelledby="todayH">
+    <h2 id="todayH" class="sr-only">오늘</h2>
+    <article class="card weather" id="weatherCard" aria-label="오늘 날씨">
+      <div class="wtop">
+        <div class="wtemp"><span id="wNow">–</span><small>°C</small></div>
+        <div class="wmeta">
+          <b id="wSummary">-</b>
+          <span id="wPlace">-</span>
+        </div>
+      </div>
+      <dl class="wstats">
+        <div><dt>최고/최저</dt><dd id="wHighLow">-</dd></div>
+        <div><dt>체감</dt><dd id="wFeels">-</dd></div>
+        <div><dt>강수</dt><dd id="wRain">-</dd></div>
+        <div><dt>공기</dt><dd id="wDust">-</dd></div>
+      </dl>
+      <p class="src" id="wSrc"></p>
+    </article>
+
+    <article class="card culture" id="cultureCard" aria-label="오늘의 무료 문화공간">
+      <div class="cardhead">
+        <span class="chip chip-violet">오늘의 무료 문화공간</span>
+        <span class="chip chip-ghost" id="cOpen">-</span>
+      </div>
+      <h3 id="cName">-</h3>
+      <p class="csub" id="cArea">-</p>
+      <p class="cexh" id="cExh">-</p>
+      <p class="cmeta" id="cMeta">-</p>
+      <a class="btn ghost" id="cMap" href="#" target="_blank" rel="noopener">길찾기 열기</a>
+    </article>
+  </section>
+
+  <section aria-labelledby="priceH">
+    <div class="sechead">
+      <h2 id="priceH">시세 추적</h2>
+      <span class="sechint" id="priceChecked">-</span>
+    </div>
+    <article class="card pricecard" id="priceCard">
+      <div class="phead">
+        <div>
+          <h3 id="pItem">-</h3>
+          <p class="pmodel" id="pModel">-</p>
+        </div>
+        <span class="chip chip-live"><i aria-hidden="true"></i>자동 추적</span>
+      </div>
+      <div class="prices">
+        <div class="ptile">
+          <span class="plabel">현금 최저</span>
+          <b id="pCash">-</b>
+          <span class="pdelta" id="pCashDelta"></span>
+        </div>
+        <div class="ptile">
+          <span class="plabel">카드 최저</span>
+          <b id="pCard">-</b>
+          <span class="pdelta" id="pCardDelta"></span>
+        </div>
+      </div>
+      <div class="sparkwrap" aria-hidden="true">
+        <svg class="spark" id="spark" viewBox="0 0 300 64" preserveAspectRatio="none"></svg>
+        <div class="sparkaxis" id="sparkAxis"></div>
+      </div>
+      <p class="src" id="pNote">-</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="toolH">
+    <div class="sechead">
+      <h2 id="toolH">바로 실행</h2>
+      <span class="sechint">탭하면 바로 열려요</span>
+    </div>
+    <div class="toollist" id="toolList"></div>
+  </section>
+
+  <section aria-labelledby="projH">
+    <div class="sechead">
+      <h2 id="projH">진행 중인 프로젝트</h2>
+      <span class="sechint" id="projCount">-</span>
+    </div>
+    <div class="projlist" id="projList"></div>
+  </section>
+
+  <footer class="foot">
+    <p><b id="footStamp">-</b></p>
+    <p class="fine">이 화면은 <code>data.json</code>만 바꾸면 자동으로 갱신됩니다. 개인정보 없이 공개 페이지로 운영됩니다.</p>
+  </footer>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle">홈 화면에 앱처럼 추가</h3>
+    <ol id="sheetSteps">
+      <li><b>아이폰(Safari)</b> 하단 공유 버튼 → <b>홈 화면에 추가</b></li>
+      <li><b>안드로이드(Chrome)</b> 우측 상단 ⋮ → <b>홈 화면에 추가</b> / 앱 설치</li>
+      <li>추가하면 주소창 없이 앱처럼 열립니다.</li>
+    </ol>
+    <button class="btn" id="sheetClose" type="button">확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="fallback-data">{"generated_at":"2026-11-30T21:58:00+09:00","generated_label":"2026-11-30 (월) 21:58","greeting":"오늘 할 일부터 시세까지, 한 화면에","weather":{"place":"서울 강서구","summary":"구름 조금","icon":"cloud-sun","current":5,"feels":1,"high":15,"low":4,"rain":"낮 강수확률 0% · 밤 24%","dust":"미세먼지 좋음 · 초미세먼지 좋음","checked":"05:58 기준"},"culture":{"name":"경운박물관","area":"강남구 개포동 · 경기여고 100주년기념관 1층","hours":"오늘 10:00~16:00 정상 개관","exhibition":"《2026 가을 기획전 아름다운 기증, 소중한 모음Ⅴ》 ~12/19","fee":"무료 · 예약 불필요","note":"월요일인데도 여는 곳 · 관람 약 30분","map":"https://map.naver.com/p/search/%EA%B2%BD%EC%9A%B4%EB%B0%95%EB%AC%BC%EA%B4%80"},"price":{"item":"갤럭시북5 프로 16","model":"NT960XHA-K52A · 32GB / 256GB","checked_at":"2026-11-30 10:30","card":2677810,"cash":2379000,"note":"최근 2주 실질 동결 · 매일 10:30 자동 점검 중","history":[{"d":"11-16","card":2678000,"cash":2380000},{"d":"11-21","card":2677880,"cash":2380000},{"d":"11-22","card":2677880,"cash":2380000},{"d":"11-24","card":2677830,"cash":2380000},{"d":"11-25","card":2677830,"cash":2379000},{"d":"11-30","card":2677810,"cash":2379000}]},"projects":[{"emoji":"🧾","title":"크몽·숨고 외주 등록","status":"등록 대기","state":"waiting","detail":"랜딩·카페24 / 블로그 세팅 / 전문직 숏폼 대행 키트 완성","next":"크몽·숨고에 상품 3종 등록"},{"emoji":"🐱","title":"직장인 고양이 대리 숏폼","status":"업로드 대기","state":"waiting","detail":"1화 《퇴근 5분 전》 완성","next":"업로드 + 파트너스 링크 연결"},{"emoji":"🥕","title":"당근 CPA 정수기 렌탈","status":"링크 대기","state":"waiting","detail":"랜딩 키트 완성","next":"제휴 링크 교체 후 광고 집행"},{"emoji":"📦","title":"바이마 무재고 역직구","status":"검토 완료","state":"review","detail":"수익 구조·진입 조건 검토 완료","next":"마진표 작성"},{"emoji":"🚀","title":"스타트업 지원·클라우드 크레딧","status":"신청 대기","state":"waiting","detail":"가이드·랜딩 완성","next":"호스팅 연결 후 신청"}],"tools":[{"emoji":"🏠","title":"아파트 경매 입찰가 계산기","desc":"기일입찰표까지 한 번에 뽑는 계산기","path":"./auction-calculator/","tag":"웹툴"},{"emoji":"🎬","title":"전문직 숏폼 쇼츠메이커","desc":"대본·카드뉴스·제안서를 5분에","path":"./shorts-maker/","tag":"웹툴"},{"emoji":"🚀","title":"바어브랩 서비스 소개","desc":"AI 숏폼 자동화 파이프라인 랜딩","path":"./landing-page/","tag":"소개"}]}</script>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

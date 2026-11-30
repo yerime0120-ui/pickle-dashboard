@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠메이커 — 전문직 숏폼 대행 워크툴 | 바어브랩</title>
+<meta name="description" content="전문직 숏폼 대행을 위한 기획·대본, 촬영 가이드, 편집 브리핑, 크몽·숨고 홍보글, 문의 답변, 제안서·견적을 한 화면에서 만드는 도구입니다.">
+<style>
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#152523; --ink-2:#31443f; --muted:#65746f; --line:#e3e0d8; --line-2:#efece4;
+  --paper:#f6f5f0; --card:#ffffff; --teal:#0f766e; --teal-d:#0b5850; --teal-s:#e6f2f0;
+  --amber:#e9a11a; --amber-s:#fdf3dd; --red:#b3261e; --radius:14px;
+  --shadow:0 1px 2px rgba(21,37,35,.05), 0 8px 24px rgba(21,37,35,.05);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-.012em; word-break:keep-all;
+}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+a{color:var(--teal)}
+::selection{background:#cfe8e4}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+  padding:10px 20px; background:rgba(246,245,240,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.mark{
+  width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.04em;flex:none;
+}
+.brand strong{display:block;font-size:16px;line-height:1.2;letter-spacing:-.02em}
+.brand small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 16px;border-radius:10px;border:1px solid transparent;background:#fff;
+  font-weight:650;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:#fff;border-color:#cfc9bc}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-amber{background:var(--amber-s);border-color:#f0dca9;color:#7a5100}
+.btn-amber:hover{background:#fbeac4}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 80px}
+.intro{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;margin:2px 0 14px}
+.intro h1{font-size:22px;letter-spacing:-.03em;font-weight:800}
+.intro p{font-size:13.5px;color:var(--muted)}
+.intro b{color:var(--teal)}
+
+/* ---------- brief ---------- */
+.brief{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.brief-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.brief-head h2{font-size:14px;font-weight:750;letter-spacing:-.02em}
+.brief-head .tag{font-size:11px;color:var(--teal);background:var(--teal-s);padding:2px 7px;border-radius:99px;font-weight:700}
+.brief-head .btn{margin-left:auto}
+.brief-body{padding:14px 16px 6px}
+.grid{display:grid;gap:12px 14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid .span2{grid-column:span 2}
+.field{min-width:0}
+.field > label,.field > .lab{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:-.01em}
+input[type=text],input[type=date],input[type=number],input[type=password],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  font:inherit;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-s)}
+input[type=color]{width:44px;height:36px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#fff}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2365746f' stroke-width='1.8' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:#fff;cursor:pointer;transition:all .15s;letter-spacing:-.01em}
+.chips input:checked + label{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips input:focus-visible + label{box-shadow:0 0 0 3px var(--teal-s)}
+.chips label:hover{border-color:#cfc9bc}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;margin:16px 0 14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;border:1px solid var(--line);
+  background:#fff;font-size:13.5px;font-weight:650;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.tab .num{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--line-2);
+  font-size:11px;font-weight:800;color:var(--muted);flex:none;
+}
+.tab:hover{border-color:#cfc9bc}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.tab[aria-selected=true] .num{background:rgba(255,255,255,.22);color:#fff}
+
+/* ---------- panels ---------- */
+.panel{display:none}
+.panel.active{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.form-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;position:sticky;top:72px;
+}
+.form-card h3{font-size:14px;font-weight:750;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.form-card h3 .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.form-card .field{margin-bottom:12px}
+.form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-card .hint{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:-4px;margin-bottom:12px}
+.form-actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.mini-note{font-size:11.5px;color:var(--muted);line-height:1.6;padding-top:10px;border-top:1px dashed var(--line);margin-top:12px}
+
+/* ---------- output ---------- */
+.out{min-width:0}
+.out-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;min-height:30px}
+.out-head h3{font-size:13px;font-weight:750;color:var(--muted);letter-spacing:.02em;margin-right:auto}
+.cards{display:flex;flex-direction:column;gap:12px}
+.empty{
+  border:1.5px dashed var(--line);border-radius:var(--radius);padding:36px 24px;text-align:center;
+  color:var(--muted);font-size:13.5px;line-height:1.8;background:rgba(255,255,255,.55);
+}
+.empty strong{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.card > header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line-2);background:#fbfaf7}
+.card > header h4{font-size:13px;font-weight:750;letter-spacing:-.01em;margin-right:auto;min-width:0}
+.card-tools{display:flex;gap:5px;flex:none}
+.card-tools button{
+  padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11.5px;
+  font-weight:650;color:var(--ink-2);cursor:pointer;
+}
+.card-tools button:hover{border-color:var(--teal);color:var(--teal)}
+.card-body{
+  padding:14px 16px 16px;font-size:14px;line-height:1.78;white-space:pre-wrap;
+  font-variant-numeric:tabular-nums;
+}
+.card-body:focus{outline:none;box-shadow:inset 0 0 0 2px var(--teal-s)}
+.card-note{padding:0 16px 14px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.card-note b{color:var(--ink-2)}
+.pill{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--teal-s);color:var(--teal-d);font-size:11.5px;font-weight:700}
+.pill.warn{background:#fdeceb;color:var(--red)}
+.pill.ok{background:#e8f5e9;color:#2e6b34}
+
+/* doc (제안서) */
+#printDoc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px;box-shadow:var(--shadow)}
+#printDoc:empty{display:none}
+.doc-brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--teal);margin-bottom:10px}
+#printDoc h1{font-size:22px;letter-spacing:-.03em;line-height:1.35;margin-bottom:6px}
+.doc-sub{font-size:12.5px;color:var(--muted);margin-bottom:20px}
+#printDoc h2{font-size:14px;font-weight:800;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#printDoc p{font-size:13px;line-height:1.85;color:var(--ink-2);margin-bottom:6px}
+#printDoc ul{margin:0 0 6px;padding-left:16px}
+#printDoc li{font-size:13px;line-height:1.8;color:var(--ink-2)}
+#printDoc table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:12.5px}
+#printDoc th,#printDoc td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+#printDoc th{background:#faf9f5;font-weight:700}
+#printDoc .num{text-align:right;font-variant-numeric:tabular-nums}
+.doc-foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- modal / toast ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(21,37,35,.42);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:16px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.modal-card header{display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line-2)}
+.modal-card header h3{font-size:15px;font-weight:750;margin-right:auto}
+.modal-body{padding:16px 18px}
+.modal-body .field{margin-bottom:12px}
+.modal-actions{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line-2);justify-content:flex-end;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.65}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:90;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12px;color:var(--muted)}
+.foot b{color:var(--ink-2)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .panel.active{grid-template-columns:1fr}
+  .form-card{position:static}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .wrap{padding:14px 14px 70px}
+  .topbar{padding:9px 14px}
+  .brand small{display:none}
+  .intro h1{font-size:19px}
+  .grid{grid-template-columns:1fr}
+  .grid .span2{grid-column:span 1}
+  .tab{padding:8px 12px;font-size:13px}
+  .card-body{padding:13px 13px 14px;font-size:13.5px}
+  .form-card{padding:14px}
+  #printDoc{padding:22px 18px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff}
+  .topbar,.intro,.brief,.tabs,.form-card,.out-head,.foot,.card,.toast,.modal{display:none !important}
+  .panel{display:block !important}
+  .panel:not(.active){display:none !important}
+  .panel.active{display:block !important}
+  #printDoc{border:0;box-shadow:none;padding:0;border-radius:0}
+  #printDoc h1{font-size:20pt}
+  #printDoc h2{font-size:11.5pt}
+  #printDoc p,#printDoc li,#printDoc td,#printDoc th{font-size:9.5pt}
+  .cards{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">숏</div>
+    <div>
+      <strong>쇼츠메이커</strong>
+      <small>전문직 숏폼 대행 워크툴 · 바어브랩</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost btn-sm" id="btnSample" type="button">예시로 채우기</button>
+    <button class="btn btn-ghost btn-sm" id="btnSettings" type="button">AI 설정</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>기획부터 제안서까지, 한 화면에서</h1>
+    <p>아래 <b>작업 기본 정보</b>만 넣고 탭을 순서대로 누르면 됩니다. 결과는 그 자리에서 고치고 복사할 수 있습니다.</p>
+  </div>
+
+  <section class="brief" aria-label="작업 기본 정보">
+    <div class="brief-head">
+      <h2>작업 기본 정보</h2>
+      <span class="tag">모든 탭에 공통 적용</span>
+      <button class="btn btn-ghost btn-sm" id="btnBrief" type="button" aria-expanded="true">접기</button>
+    </div>
+    <div class="brief-body" id="briefBody">
+      <div class="grid">
+        <div class="field">
+          <label for="fIndustry">업종</label>
+          <select id="fIndustry">
+            <option value="clinic">병원·치과·한의원·성형외과</option>
+            <option value="law">변호사·법무사</option>
+            <option value="tax">세무사·회계사·노무사</option>
+            <option value="realty">부동산·인테리어</option>
+            <option value="etc">기타 전문직</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fName">업체명 <span style="font-weight:500">(선택)</span></label>
+          <input type="text" id="fName" placeholder="예: 라온한의원" autocomplete="off">
+        </div>
+        <div class="field span2">
+          <label for="fTopic">핵심 주제·키워드</label>
+          <input type="text" id="fTopic" placeholder="예: 라식 후 1주일 관리" autocomplete="off" list="topicPresets">
+          <datalist id="topicPresets"></datalist>
+        </div>
+        <div class="field">
+          <label for="fAudience">타깃 고객 <span style="font-weight:500">(선택)</span></label>
+          <input type="text" id="fAudience" placeholder="예: 30~40대 직장인" autocomplete="off">
+        </div>
+        <div class="field span2">
+          <span class="lab">플랫폼</span>
+          <div class="chips" role="radiogroup" aria-label="플랫폼">
+            <input type="radio" name="platform" id="pf1" value="youtube" checked><label for="pf1">유튜브 쇼츠</label>
+            <input type="radio" name="platform" id="pf2" value="reels"><label for="pf2">인스타 릴스</label>
+            <input type="radio" name="platform" id="pf3" value="tiktok"><label for="pf3">틱톡</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">말투</span>
+          <div class="chips" role="radiogroup" aria-label="말투">
+            <input type="radio" name="tone" id="tn1" value="trust" checked><label for="tn1">신뢰감 전문가</label>
+            <input type="radio" name="tone" id="tn2" value="warm"><label for="tn2">친근한 설명</label>
+            <input type="radio" name="tone" id="tn3" value="sharp"><label for="tn3">강한 팩트체크</label>
+          </div>
+        </div>
+      </div>
+      <p class="hint" style="margin:10px 0 12px">업종을 바꾸면 주제 예시와 촬영 배경, 광고 규제 안내가 함께 바뀝니다. 주제를 비워 두면 그 업종의 예시 주제로 채워 생성합니다.</p>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="작업 단계">
+    <button class="tab" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true" data-tab="plan"><span class="num">1</span>기획·대본</button>
+    <button class="tab" role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="false" data-tab="brief"><span class="num">2</span>편집 브리핑</button>
+    <button class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" data-tab="market"><span class="num">3</span>홍보글·Q&amp;A</button>
+    <button class="tab" role="tab" id="tab-reply" aria-controls="panel-reply" aria-selected="false" data-tab="reply"><span class="num">4</span>문의 답변</button>
+    <button class="tab" role="tab" id="tab-quote" aria-controls="panel-quote" aria-selected="false" data-tab="quote"><span class="num">5</span>제안서·견적</button>
+  </nav>
+
+  <main>
+    <!-- 1. 기획·대본 -->
+    <section class="panel active" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+      <div class="form-card">
+        <h3><span class="dot"></span>대본 조건</h3>
+        <div class="field">
+          <label for="p1Length">영상 길이</label>
+          <select id="p1Length">
+            <option value="30">30초 (짧고 강하게)</option>
+            <option value="40" selected>40초 (권장)</option>
+            <option value="45">45초 (설명 넉넉히)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p1Case">강조할 사례·포인트 <span style="font-weight:500">(선택)</span></label>
+          <input type="text" id="p1Case" placeholder="예: 최근 40대 환자 상담 사례" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="p1Cta">마지막 안내(CTA)</label>
+          <select id="p1Cta">
+            <option value="auto" selected>업종에 맞게 자동</option>
+            <option value="comment">댓글로 질문 받기</option>
+            <option value="profile">프로필 링크에서 상담</option>
+            <option value="save">저장·공유 요청</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" id="btnPlan" type="button">기획·대본 생성</button>
+        </div>
+        <p class="mini-note">결과는 6개 카드(후킹·대본·촬영·요청 문자·캡션·규제 점검)로 나옵니다. 카드 본문은 직접 수정할 수 있고, 수정한 내용이 복사·인쇄에 그대로 반영됩니다.</p>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>생성 결과</h3>
+          <button class="btn btn-ghost btn-sm" data-copyall="plan" type="button">전체 복사</button>
+          <button class="btn btn-ghost btn-sm" data-prompt="plan" type="button">AI 프롬프트 복사</button>
+        </div>
+        <div class="cards" id="out-plan">
+          <div class="empty"><strong>아직 만든 대본이 없습니다</strong>왼쪽에서 조건을 고르고 <b>기획·대본 생성</b>을 눌러 주세요.<br>3초 후킹 3안 → 40초 대본 → 촬영 체크리스트 → 촬영 요청 문자 → 업로드 캡션까지 한 번에 나옵니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 편집 브리핑 -->
+    <section class="panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
+      <div class="form-card">
+        <h3><span class="dot"></span>납품 조건</h3>
+        <div class="row">
+          <div class="field">
+            <label for="p2Channel">편집자 채널</label>
+            <select id="p2Channel">
+              <option value="kmong">크몽</option>
+              <option value="soomgo">숨고</option>
+              <option value="direct">직접 섭외</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p2Cost">편당 외주비</label>
+            <input type="text" id="p2Cost" value="70,000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p2Editor">편집자 이름 <span style="font-weight:500">(선택)</span></label>
+          <input type="text" id="p2Editor" placeholder="예: 김편집" autocomplete="off">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p2Color">강조 컬러</label>
+            <input type="color" id="p2Color" value="#ffd400">
+          </div>
+          <div class="field">
+            <label for="p2Font">자막 폰트</label>
+            <select id="p2Font">
+              <option value="pretendard">Pretendard Bold</option>
+              <option value="sandong">산돌고딕네오 Bold</option>
+              <option value="bm">배민 주아체 계열</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p2Bgm">BGM 분위기</label>
+          <select id="p2Bgm">
+            <option value="calm">차분한 피아노·로파이</option>
+            <option value="bright">밝은 어쿠스틱</option>
+            <option value="tension">긴장감 있는 비트</option>
+            <option value="none">음악 없이 효과음만</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p2Fps">납품 프레임</label>
+            <select id="p2Fps">
+              <option value="30" selected>30fps</option>
+              <option value="60">60fps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p2Fix">수정 횟수</label>
+            <select id="p2Fix">
+              <option value="1">1회</option>
+              <option value="2" selected>2회</option>
+              <option value="3">3회</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p2Due">1차 납기</label>
+          <select id="p2Due">
+            <option value="2">D+2일</option>
+            <option value="3" selected>D+3일</option>
+            <option value="5">D+5일</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p2Ref">레퍼런스 톤</label>
+          <input type="text" id="p2Ref" placeholder="예: 병원 채널의 차분한 정보형" autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" id="btnBriefGen" type="button">편집 브리핑 생성</button>
+        </div>
+        <p class="mini-note">같은 값을 반복해서 쓰게 되는 항목은 브라우저에 저장됩니다. 다음에 열면 그대로 남아 있습니다.</p>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>생성 결과</h3>
+          <button class="btn btn-ghost btn-sm" data-copyall="brief" type="button">전체 복사</button>
+          <button class="btn btn-ghost btn-sm" data-prompt="brief" type="button">AI 프롬프트 복사</button>
+        </div>
+        <div class="cards" id="out-brief">
+          <div class="empty"><strong>편집자에게 넘길 문서가 아직 없습니다</strong>왼쪽에서 자막 컬러·BGM·납기만 정하고 <b>편집 브리핑 생성</b>을 누르면 됩니다.<br>브리핑 본문, 편집자에게 보내는 첫 메시지, 납품 검수 체크리스트가 함께 나옵니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 홍보글 -->
+    <section class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
+      <div class="form-card">
+        <h3><span class="dot"></span>판매 조건</h3>
+        <div class="field">
+          <label for="p3Price1">1편 체험가</label>
+          <input type="text" id="p3Price1" value="199,000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="p3Price4">월 4편</label>
+          <input type="text" id="p3Price4" value="690,000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="p3Price8">월 8편</label>
+          <input type="text" id="p3Price8" value="1,290,000" inputmode="numeric">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p3Days">작업일</label>
+            <input type="text" id="p3Days" value="3" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="p3Fix">수정</label>
+            <input type="text" id="p3Fix" value="2" inputmode="numeric">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" id="btnMarket" type="button">홍보글·Q&amp;A 생성</button>
+        </div>
+        <p class="mini-note">생성과 동시에 크몽 심사 금지어(최고·최대·최초·유일, 범위 없는 100%·무제한, 외부 연락처·링크)를 검사합니다.</p>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>생성 결과</h3>
+          <button class="btn btn-ghost btn-sm" data-copyall="market" type="button">전체 복사</button>
+          <button class="btn btn-ghost btn-sm" data-prompt="market" type="button">AI 프롬프트 복사</button>
+        </div>
+        <div class="cards" id="out-market">
+          <div class="empty"><strong>등록할 상품 소개가 아직 없습니다</strong>가격을 확인하고 <b>홍보글·Q&amp;A 생성</b>을 누르면 크몽 제목 5종, 서비스 소개 본문, FAQ 5종, 숨고 문구, 금지어 검사 결과가 나옵니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 문의 답변 -->
+    <section class="panel" id="panel-reply" role="tabpanel" aria-labelledby="tab-reply">
+      <div class="form-card">
+        <h3><span class="dot"></span>답변 조건</h3>
+        <div class="field">
+          <label for="p4Situation">문의 상황</label>
+          <select id="p4Situation">
+            <option value="all" selected>7가지 상황 모두 만들기</option>
+            <option value="price">단가·견적 문의</option>
+            <option value="shooting">촬영 부담 문의</option>
+            <option value="tax">세금계산서·간이과세 안내</option>
+            <option value="monthly">월 계약 제안</option>
+            <option value="revision">수정 요청·재촬영</option>
+            <option value="schedule">일정·납기 문의</option>
+            <option value="start">첫 상담 마무리(자료 요청)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p4Price">안내할 1편 금액</label>
+          <input type="text" id="p4Price" value="199,000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="p4Monthly">안내할 월 4편 금액</label>
+          <input type="text" id="p4Monthly" value="690,000" inputmode="numeric">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" id="btnReply" type="button">답변 생성</button>
+        </div>
+        <p class="mini-note">크몽에서는 전화·메일·외부 링크를 안내할 수 없습니다. 모든 답변은 크몽 메시지 안에서 끝나도록 썼습니다.</p>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>생성 결과</h3>
+          <button class="btn btn-ghost btn-sm" data-copyall="reply" type="button">전체 복사</button>
+          <button class="btn btn-ghost btn-sm" data-prompt="reply" type="button">AI 프롬프트 복사</button>
+        </div>
+        <div class="cards" id="out-reply">
+          <div class="empty"><strong>답변 문장이 아직 없습니다</strong>상황을 고르고 <b>답변 생성</b>을 누르면 바로 보낼 수 있는 문장이 나옵니다. 금액만 바꿔 여러 번 쓸 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 제안서·견적 -->
+    <section class="panel" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote">
+      <div class="form-card">
+        <h3><span class="dot"></span>견적 조건</h3>
+        <div class="field">
+          <label for="p5Company">고객 업체명</label>
+          <input type="text" id="p5Company" placeholder="예: 라온한의원" autocomplete="off">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p5Channel">판매 채널</label>
+            <select id="p5Channel">
+              <option value="kmong">크몽 (약 21.7%)</option>
+              <option value="soomgo">숨고 (수수료 0%)</option>
+              <option value="direct">직접 계약</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p5Months">계약 기간</label>
+            <select id="p5Months">
+              <option value="1">1개월</option>
+              <option value="3" selected>3개월</option>
+              <option value="6">6개월</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p5Count">월 편수</label>
+            <input type="text" id="p5Count" value="4" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="p5Price">편당 단가</label>
+            <input type="text" id="p5Price" value="172,500" inputmode="numeric">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p5Cost">편집자 외주비/편</label>
+            <input type="text" id="p5Cost" value="70,000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="p5Extra">기타 월 비용</label>
+            <input type="text" id="p5Extra" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="p5Start">시작 희망일</label>
+            <input type="text" id="p5Start" placeholder="예: 12월 8일" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="p5Contact">연락처</label>
+            <input type="text" id="p5Contact" placeholder="예: 010-0000-0000" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" id="btnQuote" type="button">제안서·견적 생성</button>
+          <button class="btn btn-amber btn-block" id="btnPrint" type="button">제안서 인쇄 / PDF 저장</button>
+        </div>
+        <p class="mini-note">인쇄는 위 버튼을 누른 뒤 인쇄 창에서 대상을 'PDF로 저장'으로 고르면 됩니다. 제안서만 인쇄되고 화면 UI는 빠집니다.</p>
+      </div>
+      <div class="out">
+        <div class="out-head">
+          <h3>제안서</h3>
+          <button class="btn btn-ghost btn-sm" data-copyall="quote" type="button">본문 전체 복사</button>
+          <button class="btn btn-ghost btn-sm" data-prompt="quote" type="button">AI 프롬프트 복사</button>
+        </div>
+        <div class="cards" id="out-quote">
+          <div class="empty"><strong>제안서가 아직 없습니다</strong>고객 업체명과 월 편수·편당 단가를 넣고 <b>제안서·견적 생성</b>을 누르면 됩니다.<br>제안서 본문, 손익 계산, 첫 통화 멘트가 함께 나오고 인쇄·PDF 저장이 됩니다.</div>
+        </div>
+        <div id="printDoc" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><b>쇼츠메이커</b> · 전문직 숏폼 대행 워크툴</span>
+    <span>만든 곳 <b>바어브랩</b></span>
+    <span>입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header>
+      <h3 id="modalTitle">AI 다듬기 설정 (선택)</h3>
+      <button class="btn btn-ghost btn-sm" id="btnCloseModal" type="button">닫기</button>
+    </header>
+    <div class="modal-body">
+      <p class="hint" style="margin-bottom:14px">키가 없어도 다섯 탭 모두 기본 생성으로 바로 쓸 수 있습니다. 키를 넣으면 카드의 <b>✦ AI</b> 버튼으로 문장을 한 번 더 다듬습니다. 키는 이 브라우저에만 저장되고 바어브랩 서버로 보내지 않습니다.</p>
+      <div class="field">
+        <label for="fProvider">AI 사용</label>
+        <select id="fProvider">
+          <option value="none">사용 안 함 (기본 생성만)</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fModel">모델</label>
+        <input type="text" id="fModel" placeholder="gpt-4o-mini / gemini-2.0-flash" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fKey">API 키</label>
+        <input type="password" id="fKey" placeholder="sk-... / AIza..." autocomplete="off">
+      </div>
+      <p class="hint">이 파일을 그대로 열어 쓰면 브라우저 보안 정책(CORS) 때문에 호출이 막힐 수 있습니다. 그때는 각 탭의 <b>AI 프롬프트 복사</b>로 ChatGPT·Gemini 화면에 붙여넣으면 같은 결과를 얻습니다.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btnClearData" type="button">저장된 입력 지우기</button>
+      <button class="btn btn-primary" id="btnSaveSettings" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   쇼츠메이커 — 데이터 (업종·문장 은행·규정)
+   바어브랩 · 전문직 숏폼 대행 워크툴
+   ========================================================= */
+
+const IND = {
+  clinic: {
+    key: 'clinic',
+    label: '병원·치과·한의원·성형외과',
+    short: '병원',
+    call: '원장님',
+    aud: '환자분',
+    field: '진료',
+    place: '진료실',
+    nouns: { a: '치료 방향', b: '검사 결과', d: '치료 계획' },
+    topics: ['라식·라섹 후 1주일 관리', '임플란트 상담에서 갈리는 기준', '허리 통증, 병원에 가야 하는 시점', '건강검진 결과표 읽는 법', '다이어트 후 요요를 줄이는 방법', '성형 상담 전에 정할 것'],
+    doubts: ['수술하지 않으면 방법이 없나요?', '비용은 왜 병원마다 다른가요?', '검사는 꼭 받아야 하나요?'],
+    props: ['진료실 책상과 의자', '모델·차트·장비', '병원 로고가 보이는 배경'],
+    cta: '상담 예약',
+    ctaAuto: '상담 예약은 프로필 링크에서 받고 있습니다. 영상을 보셨다고 말씀해 주세요.',
+    hashtags: ['건강정보', '병원', '진료', '원장님', '건강관리'],
+    risk: '의료법 제56조는 치료 효과를 보장하거나 환자를 유인하는 광고를 금지합니다. "완치", "부작용 없음", "재발 없음" 같은 표현은 대본과 자막에서 빼고, 개별 환자의 결과를 단정하지 않습니다.'
+  },
+  law: {
+    key: 'law',
+    label: '변호사·법무사',
+    short: '법률',
+    call: '변호사님',
+    aud: '의뢰인',
+    field: '사건',
+    place: '사무실',
+    nouns: { a: '대응 방향', b: '기록과 자료', d: '대응 계획' },
+    topics: ['이혼 시 재산분할 기준', '전세보증금을 못 받을 때', '형사 고소 전에 확인할 것', '상속 포기 기간과 절차', '계약서에 꼭 넣어야 할 조항', '합의금은 어떻게 정해지나'],
+    doubts: ['변호사를 꼭 선임해야 하나요?', '기간은 얼마나 걸리나요?', '비용은 어떻게 정해지나요?'],
+    props: ['사무실 책상과 서가', '법전·문서', '사무소 로고가 보이는 배경'],
+    cta: '상담 신청',
+    ctaAuto: '상담은 프로필 링크에서 신청하실 수 있습니다. 사건 내용은 상담에서 확인합니다.',
+    hashtags: ['법률상식', '변호사', '법률상담', '생활법률', '계약'],
+    risk: '변호사법과 변호사 광고 규정상 개별 사건의 수임 결과를 알리거나 승소를 보장하는 표현은 제한됩니다. 특정 사건의 결과를 단정하지 않고 일반적인 기준과 절차만 설명합니다.'
+  },
+  tax: {
+    key: 'tax',
+    label: '세무사·회계사·노무사',
+    short: '세무·노무',
+    call: '세무사님',
+    aud: '사업자',
+    field: '신고',
+    place: '사무실',
+    nouns: { a: '신고 방식', b: '증빙 자료', d: '신고 계획' },
+    topics: ['개인사업자 경비 처리', '부가세 신고에서 자주 틀리는 것', '근로계약서 필수 항목', '퇴직금 계산 기준', '간이과세자와 일반과세자 차이', '세금계산서 발행 시점'],
+    doubts: ['직원이 없어도 신고해야 하나요?', '경비로 인정되는 범위는 어디까지인가요?', '세금계산서와 현금영수증은 무엇이 다른가요?'],
+    props: ['사무실 책상과 모니터', '장부·서류', '사무소 로고가 보이는 배경'],
+    cta: '상담 신청',
+    ctaAuto: '상담은 프로필 링크에서 신청하실 수 있습니다. 업종과 매출 규모를 함께 알려주세요.',
+    hashtags: ['세금', '절세', '사업자', '노무', '세무상담'],
+    risk: '세무·노무 상담은 개별 사실관계에 따라 결과가 달라집니다. "무조건 환급", "세금 0원" 같은 단정적 표현은 쓰지 않고, 일반적인 기준임을 밝힙니다.'
+  },
+  realty: {
+    key: 'realty',
+    label: '부동산·인테리어',
+    short: '부동산·인테리어',
+    call: '대표님',
+    aud: '고객',
+    field: '현장',
+    place: '현장 또는 상담실',
+    nouns: { a: '계약 조건', b: '등기·현장 사진', d: '진행 일정' },
+    topics: ['전세 계약 전 등기부 확인', '매매가와 실거래가 차이', '인테리어 견적이 달라지는 이유', '누수 하자 보수 책임', '상가 권리금', '리모델링 순서'],
+    doubts: ['견적서에 무엇이 포함되나요?', '공사 기간은 얼마나 걸리나요?', '하자가 생기면 어떻게 하나요?'],
+    props: ['현장 또는 상담 데스크', '도면·자재 샘플', '업체 로고가 보이는 배경'],
+    cta: '상담 문의',
+    ctaAuto: '상담은 프로필 링크에서 받고 있습니다. 현장 사진을 함께 보내주시면 더 정확히 안내드립니다.',
+    hashtags: ['부동산', '인테리어', '전세', '리모델링', '집꾸미기'],
+    risk: '중개·시공 관련 수치와 조건은 현장과 계약서에 따라 달라집니다. "최저가", "평생 A/S"처럼 비교·보증으로 읽히는 표현은 빼고, 견적 포함 항목으로 설명합니다.'
+  },
+  etc: {
+    key: 'etc',
+    label: '기타 전문직',
+    short: '전문직',
+    call: '대표님',
+    aud: '고객',
+    field: '업무',
+    place: '사무실',
+    nouns: { a: '진행 방식', b: '확인된 자료', d: '진행 계획' },
+    topics: ['첫 상담에서 확인하는 것', '견적이 달라지는 이유', '의뢰 전에 준비하면 좋은 자료', '진행 순서와 기간', '수정 범위 정하는 법', '비슷한 의뢰 사례'],
+    doubts: ['진행 기간은 얼마나 걸리나요?', '비용은 어떻게 정해지나요?', '중간에 수정할 수 있나요?'],
+    props: ['사무실 책상', '작업물·샘플', '업체 로고가 보이는 배경'],
+    cta: '상담 문의',
+    ctaAuto: '상담은 프로필 링크에서 받고 있습니다. 자료를 함께 보내주시면 범위를 정확히 안내드립니다.',
+    hashtags: ['전문직', '상담', '업무', '노하우', '소상공인'],
+    risk: '업종별 인허가 규정이 다르므로, 광고 문구는 의뢰인의 업종 규정을 확인한 뒤 확정합니다.'
+  }
+};
+
+/* 주제 유형별 본문 3포인트 — [자막, 내레이션] × 말투 3종 */
+const POINTS = {
+  time: {
+    trust: [
+      ['기다릴 때와 확인할 때', '{T:은} \'언제까지 기다려도 되는가\'가 기준입니다. 그 시점을 넘기면 {A:이} 달라집니다.'],
+      ['시작된 시점부터 보기', '{B:을} 함께 보면, 지금이 기다릴 때인지 확인할 때인지 구분됩니다. 같은 상황도 출발점이 다르면 답이 달라집니다.'],
+      ['기간을 정해 두기', '기간을 정해 두고 그 안에 달라지는 게 없으면 {D:을} 다시 잡는 편이 안전합니다. 무작정 기다리는 것이 가장 위험합니다.']
+    ],
+    warm: [
+      ['언제까지 기다려도 될까요?', '{T:은} \'조금 더 기다려볼까\' 하시는 분들이 많은데요. 기준이 되는 시점이 따로 있어요. 그 시점을 넘기면 {A:이} 달라집니다.'],
+      ['시작된 때가 중요해요', '언제부터 그랬는지, 그때 {B:이} 어땠는지를 같이 보면 답이 좁혀져요. 같은 고민도 출발점이 다르면 답이 달라지거든요.'],
+      ['기간을 정해 두세요', '며칠로 정해 두고, 그 안에 달라지는 게 없으면 {D:을} 다시 잡으시면 돼요. 그냥 기다리는 게 제일 위험해요.']
+    ],
+    sharp: [
+      ['기한은 정해져 있습니다', '{T:은} 기다릴 수 있는 기한이 정해져 있습니다. 그 기한을 넘기면 {A:이} 달라집니다. 감이 아니라 날짜로 판단하십시오.'],
+      ['확인은 두 가지', '확인할 것은 두 가지입니다. 언제 시작됐는지, {B:이} 어떤지. 이 둘로 판단이 갈립니다.'],
+      ['기한 정하고 재확인', '기간을 정하십시오. 그 안에 변화가 없으면 {D:을} 바꿔야 합니다. 미루는 것이 가장 큰 비용입니다.']
+    ]
+  },
+  cost: {
+    trust: [
+      ['금액보다 포함 항목', '{T}에서 금액 차이는 대개 \'무엇이 포함됐는지\'에서 갈립니다. 숫자만 비교하면 나중에 추가 비용이 붙습니다.'],
+      ['같은 상황, 다른 범위', '같은 상황이라도 {A:에} 따라 범위가 달라집니다. 견적은 총액이 아니라 항목으로 비교해야 합니다.'],
+      ['처음 금액보다 나중 비용', '처음 부르는 금액보다, 나중에 추가로 붙는 비용이 있는지를 먼저 확인하십시오. 그 부분에서 갈리는 경우가 많습니다.']
+    ],
+    warm: [
+      ['포함된 게 뭔지가 핵심', '{T:은} 금액만 보면 헷갈려요. \'여기에 뭐가 포함되는지\'를 보시면 차이가 보여요.'],
+      ['같은 상황이어도 달라요', '같은 상황이라도 {A:에} 따라 범위가 달라져요. 그래서 견적은 총액보다 항목으로 비교하시는 게 좋아요.'],
+      ['나중에 붙는 비용 확인', '처음 금액보다, 나중에 추가되는 비용이 있는지 물어보세요. 거기서 갈리는 경우가 많아요.']
+    ],
+    sharp: [
+      ['총액 비교는 무의미', '{T}의 금액 차이는 포함 항목에서 갈립니다. 총액만 보면 비교가 되지 않습니다.'],
+      ['범위가 다르면 다른 상품', '같은 상황이라도 {A:이} 다르면 다른 상품입니다. 항목으로 비교하십시오.'],
+      ['추가 비용을 먼저', '처음 금액보다 추가 비용을 먼저 확인하십시오. 그게 실제 지출입니다.']
+    ]
+  },
+  compare: {
+    trust: [
+      ['무엇이 우선인지부터', '{T:은} 어느 쪽이 낫다고 단정하기 어렵습니다. 지금 상황에서 무엇이 우선인지부터 정하면 답이 좁혀집니다.'],
+      ['차이는 조건에서 갈립니다', '두 방법의 차이는 {A:과} {B:에서} 갈립니다. 조건이 다르면 같은 결론을 적용할 수 없습니다.'],
+      ['한쪽이 모든 면에서 낫지는 않습니다', '장단점을 나눠 보면, 한쪽이 모든 면에서 나은 경우는 드뭅니다. 유지 비용과 시간까지 함께 보십시오.']
+    ],
+    warm: [
+      ['뭐가 더 중요한지부터', '{T:은} \'이게 더 좋다\'고 딱 잘라 말하기 어려워요. 지금 제일 중요한 게 뭔지부터 정하면 답이 보여요.'],
+      ['조건이 다르면 답도 달라요', '두 방법의 차이는 {A:과} {B:에서} 갈려요. 조건이 다르면 같은 답을 쓸 수가 없어요.'],
+      ['유지 비용까지 보세요', '처음보다 나중이 중요해요. 유지 비용과 시간까지 같이 보시면 선택이 쉬워져요.']
+    ],
+    sharp: [
+      ['정답은 없습니다', '{T:에는} 정답이 없습니다. 우선순위가 정해지면 답은 하나로 좁혀집니다.'],
+      ['차이는 두 곳', '차이는 {A:과} {B:입니다}. 조건이 다르면 결론도 달라집니다.'],
+      ['유지 비용까지 계산', '초기 비용만 보면 판단을 틀립니다. 유지 비용과 시간까지 넣어 계산하십시오.']
+    ]
+  },
+  caution: {
+    trust: [
+      ['일단 하고 확인하는 것', '{T}에서 가장 흔한 실수는 \'일단 진행하고 나서 확인하는 것\'입니다. 되돌리는 데 시간이 더 듭니다.'],
+      ['확인 없이 진행하면', '확인 없이 진행하면 {A:이} 꼬이고, 나중에 설명할 일도 많아집니다.'],
+      ['기록을 남겨 두십시오', '지금 {B:을} 남겨 두는 것만으로도 나중에 할 말이 달라집니다. 사진과 대화 기록이 그 역할을 합니다.']
+    ],
+    warm: [
+      ['먼저 확인하는 습관', '{T}에서 제일 많은 실수가 \'하고 나서 확인\'이에요. 되돌리려면 시간이 두 배로 들어요.'],
+      ['확인 안 하면 꼬여요', '확인 없이 진행하면 {A:이} 꼬여서, 나중에 설명할 게 많아져요.'],
+      ['기록이 힘이 돼요', '지금 {B:을} 남겨 두세요. 그거 하나로 나중에 할 말이 달라져요.']
+    ],
+    sharp: [
+      ['순서를 바꾸면 손해', '{T}에서 흔한 실수는 순서를 바꾸는 것입니다. 진행 후 확인은 비용이 두 배입니다.'],
+      ['확인 없는 진행의 대가', '확인 없이 진행하면 {A:이} 꼬입니다. 되돌리는 시간은 처음보다 깁니다.'],
+      ['기록이 유일한 증거', '지금 {B:을} 남기십시오. 나중에 판단을 바꾸는 건 기록뿐입니다.']
+    ]
+  },
+  how: {
+    trust: [
+      ['순서가 결과를 바꿉니다', '{T:은} 순서를 바꾸면 같은 일도 두 배로 걸립니다. 무엇부터 할지가 절반입니다.'],
+      ['첫 단계는 정리', '첫 단계는 {B:을} 정리하는 것입니다. 그다음에 {A:을} 잡으면 헛걸음이 줄어듭니다.'],
+      ['마지막 확인 한 번', '마지막에 {D:을} 확인하고 끝내면 다시 손볼 일이 줄어듭니다.']
+    ],
+    warm: [
+      ['순서만 바꿔도 달라요', '{T:은} 순서가 중요해요. 뭘 먼저 하느냐에 따라 걸리는 시간이 두 배 차이 나요.'],
+      ['먼저 정리부터', '첫 단계는 {B:을} 정리하는 거예요. 그다음에 {A:을} 잡으면 훨씬 수월해요.'],
+      ['마지막에 한 번 더', '끝내기 전에 {D:을} 한 번만 확인해 보세요. 다시 손볼 일이 확 줄어요.']
+    ],
+    sharp: [
+      ['순서가 절반', '{T:은} 순서가 절반입니다. 순서를 틀리면 시간이 두 배로 듭니다.'],
+      ['정리부터', '첫 단계는 {B:입니다}. 그다음이 {A:입니다}. 순서를 지키십시오.'],
+      ['마지막 확인', '마지막에 {D:을} 확인하십시오. 재작업을 막는 방법입니다.']
+    ]
+  },
+  standard: {
+    trust: [
+      ['기준이 먼저입니다', '{T:은} 결국 기준의 문제입니다. 무엇을 기준으로 판단하느냐에 따라 답이 달라집니다.'],
+      ['자주 놓치는 한 가지', '{AUD:이} 자주 놓치는 건 {B:입니다}. 여기서 갈리는 경우가 생각보다 많습니다.'],
+      ['제가 확인하는 순서', '그래서 저는 {A}부터 확인합니다. 그다음에 {D:을} 정합니다.']
+    ],
+    warm: [
+      ['기준만 알면 쉬워요', '{T:은} 결국 기준 문제예요. 뭘 기준으로 볼지 정하면 답이 쉬워져요.'],
+      ['놓치기 쉬운 부분', '{AUD:이} 자주 놓치는 게 {B:이에요}. 여기서 갈리는 분들이 많아요.'],
+      ['제가 보는 순서', '저는 {A}부터 봐요. 그다음에 {D:을} 정하죠.']
+    ],
+    sharp: [
+      ['기준이 답', '{T:은} 기준 문제입니다. 기준이 없으면 판단도 없습니다.'],
+      ['놓치는 지점', '{AUD:이} 놓치는 건 {B:입니다}. 여기서 결과가 갈립니다.'],
+      ['확인 순서', '확인 순서는 {A} 먼저, {D} 나중입니다.']
+    ]
+  }
+};
+
+/* 후킹 3안 — 말투별 */
+const HOOKS = {
+  trust: [
+    { open: '{T}, 결론부터 말씀드리면 \'기준\'을 먼저 보셔야 합니다.', cap: '기준부터 보세요', why: '결론을 먼저 제시해 볼 이유를 만들고, \'기준\'이라는 단어로 전문성을 보여 줍니다.' },
+    { open: '{T:을} 두고 \'사람마다 다르다\'고들 하십니다. 그런데 갈리는 지점은 정해져 있습니다.', cap: '갈리는 지점은 정해져 있다', why: '통념을 언급한 뒤 반전을 예고해 끝까지 보게 만듭니다.' },
+    { open: '제가 {T} 상담에서 가장 먼저 여쭤보는 건 딱 하나입니다.', cap: '상담에서 가장 먼저 묻는 것', why: '전문가의 \'첫 질문\'을 꺼내 시청자를 상담 상황으로 끌어옵니다.' }
+  ],
+  warm: [
+    { open: '{T} — 지금 알고 계신 게 맞을까요?', cap: '이렇게 알고 계셨나요?', why: '질문으로 시작해 \'내 이야기인가?\' 하고 멈추게 합니다.' },
+    { open: '요즘 {T} 때문에 고민이신 분들 많으시죠? 오늘은 이것만 짚고 갈게요.', cap: '오늘은 이것만', why: '공감 한 줄로 대상을 좁히고, 시간 약속으로 이탈을 막습니다.' },
+    { open: '{T}, 30초만 보시면 헷갈리는 부분이 정리됩니다.', cap: '30초 정리', why: '짧은 시간 약속은 릴스·쇼츠에서 이탈을 줄이는 장치입니다.' }
+  ],
+  sharp: [
+    { open: '{T}에 대해 잘못 알려진 것 3가지, 지금 정리합니다.', cap: '잘못 알려진 3가지', why: '숫자를 먼저 제시하면 \'정보가 있다\'는 신호가 됩니다.' },
+    { open: '{T}, 확인 안 하고 넘기면 나중에 두 배로 돌아옵니다.', cap: '나중에 두 배', why: '손실을 먼저 말해 경각심을 만듭니다. 전문직에서 잘 통합니다.' },
+    { open: '{T}, 기준은 하나입니다. 오늘 그것만 보여 드리겠습니다.', cap: '기준은 하나', why: '단정하는 말투로 팩트체크 톤을 만듭니다.' }
+  ]
+};
+
+const PROBLEM = {
+  trust: '많이들 {T:을} \'크게 신경 쓸 일 아니다\'라고 생각하십니다. 그런데 여기서 갈리는 분들이 실제로 계십니다.',
+  warm: '많이들 \'{T}, 별거 아니야\' 하고 넘기시는데요. 여기서 갈리는 분들이 꼭 있어요.',
+  sharp: '{T}, \'별거 아니다\'로 넘겼다가 다시 오는 경우가 있습니다. 이유는 하나입니다.'
+};
+
+const SUMMARY = {
+  trust: '정리하면 {T:은} {A}부터 확인하시면 됩니다. 순서만 바꿔도 헛걸음이 줄어듭니다.',
+  warm: '정리하면 {T:은} {A}부터 보시면 돼요. 이것만 바꿔도 훨씬 편해져요.',
+  sharp: '정리합니다. {T:은} {A}부터. 그다음이 {D:입니다}.'
+};
+
+const CTA = {
+  comment: {
+    trust: '궁금한 점은 댓글로 남겨 주시면 하나씩 답변드리겠습니다.',
+    warm: '궁금한 건 댓글로 편하게 남겨 주세요. 하나씩 답해 드릴게요.',
+    sharp: '질문은 댓글로. 다음 영상에서 바로 답합니다.'
+  },
+  profile: {
+    trust: '{NAME} {CTA}는 프로필 링크에서 받고 있습니다. 상담 시 이 영상을 보셨다고 말씀해 주세요.',
+    warm: '{CTA}는 프로필 링크에서 하실 수 있어요. 편하게 문의 주세요.',
+    sharp: '상담은 프로필 링크에서. 영상 보고 왔다고 하시면 바로 안내합니다.'
+  },
+  save: {
+    trust: '도움이 되셨다면 저장해 두고 필요할 때 다시 보시길 권합니다.',
+    warm: '저장해 두시면 나중에 보기 편하세요. 다음 편에서 또 뵐게요.',
+    sharp: '저장해 두십시오. 필요할 때 다시 보면 됩니다.'
+  }
+};
+
+const TONE_LABEL = { trust: '신뢰감 전문가', warm: '친근한 설명', sharp: '강한 팩트체크' };
+
+const PLATFORM = {
+  youtube: { label: '유튜브 쇼츠', len: '60초', ratio: '9:16', tag: '#쇼츠', note: '첫 3초에 자막이 떠야 하고, 썸네일은 3초 지점 프레임이 쓰입니다.' },
+  reels: { label: '인스타 릴스', len: '60~90초', ratio: '9:16', tag: '#릴스', note: '자막은 하단 UI(캡션·버튼) 위로 올려야 가려지지 않습니다.' },
+  tiktok: { label: '틱톡', len: '21~34초', ratio: '9:16', tag: '#틱톡', note: '오른쪽 UI를 피해 자막을 가운데·왼쪽에 배치합니다.' }
+};
+
+const FONTS = { pretendard: 'Pretendard Bold', sandong: '산돌고딕네오 Bold', bm: '배민 주아체 계열' };
+const BGM = {
+  calm: '차분한 피아노·로파이 (-22dB)',
+  bright: '밝은 어쿠스틱 (-20dB)',
+  tension: '긴장감 있는 비트 (-22dB)',
+  none: '음악 없이 효과음만'
+};
+const CHANNEL = { kmong: '크몽', soomgo: '숨고', direct: '직접 계약' };
+
+/* 크몽 심사 금지어 검사 규칙 */
+const BAN_RULES = [
+  { re: /(최고|최대|최초|최상|최강|제일|유일|완벽|가장\s*(좋|빠|싸|저렴))/g, why: '최상급·절대 표현' },
+  { re: /(100\s*%|백\s*프로|전액\s*환불\s*보장)/g, why: '범위 없는 100%' },
+  { re: /(무제한|무조건|평생|영구|반영구)/g, why: '범위 없는 보증' },
+  { re: /(보장|확실히|반드시\s*성공|성과를\s*약속|순위\s*보장)/g, why: '결과 보장 표현' },
+  { re: /(0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4})/g, why: '전화번호' },
+  { re: /[\w.+-]+@[\w-]+\.[\w.]{2,}/g, why: '이메일' },
+  { re: /(https?:\/\/|www\.|\.com|\.co\.kr|\.kr\b|\.net\b)/g, why: '외부 링크·도메인' },
+  { re: /(카카오톡|카톡|오픈채팅|인스타\s*DM|인스타그램\s*DM|텔레그램|라인\s*ID)/g, why: '외부 연락 수단' },
+  { re: /(QR\s*코드|큐알코드|QR코드)/g, why: 'QR 안내' }
+];
+
+/* =========================================================
+   쇼츠메이커 — 동작 (생성·복사·인쇄·AI)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const num = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0;
+  const comma = (n) => Math.round(n).toLocaleString('ko-KR');
+
+  const lastChar = (s) => String(s).replace(/[\s"'’”)\]}>」』.,!?~]+$/, '').slice(-1);
+  function jong(word) {
+    const ch = lastChar(word);
+    if (!ch) return 0;
+    const code = ch.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28;
+    if (/[0-9]/.test(ch)) return { 0: 21, 1: 8, 2: 0, 3: 16, 4: 0, 5: 0, 6: 1, 7: 8, 8: 8, 9: 0 }[ch] || 0;
+    if (/[a-zA-Z]/.test(ch)) return { l: 8, m: 16, n: 4, r: 8, L: 8, M: 16, N: 4, R: 8 }[ch] || 0;
+    return 0;
+  }
+  function particle(word, kind) {
+    const j = jong(word);
+    if (kind === '은는') return j ? '은' : '는';
+    if (kind === '이가') return j ? '이' : '가';
+    if (kind === '을를') return j ? '을' : '를';
+    if (kind === '과와') return j ? '과' : '와';
+    if (kind === '으로로') return j && j !== 8 ? '으로' : '로';
+    if (kind === '이라라') return j ? '이라' : '라';
+    return '';
+  }
+  const PAIR = {
+    '은': '은는', '는': '은는', '이': '이가', '가': '이가', '을': '을를', '를': '을를',
+    '과': '과와', '와': '과와', '으로': '으로로', '로': '으로로', '이라': '이라라', '라': '이라라'
+  };
+  function fill(tpl, c) {
+    const map = {
+      T: c.topic, A: c.ind.nouns.a, B: c.ind.nouns.b, D: c.ind.nouns.d,
+      AUD: c.audience, CALL: c.ind.call, NAME: c.name, FIELD: c.ind.field,
+      PLACE: c.ind.place, CTA: c.ind.cta
+    };
+    return String(tpl).replace(/\{(T|AUD|CALL|NAME|FIELD|PLACE|CTA|A|B|D)(?::([^}]*))?\}/g, (m, k, suffix) => {
+      const w = map[k] !== undefined ? map[k] : m;
+      if (!suffix) return w;
+      return PAIR[suffix] ? w + particle(w, PAIR[suffix]) : w + suffix;
+    });
+  }
+  function topicType(t) {
+    if (/기간|언제|얼마나|시점|며칠|개월|주기|후\b/.test(t)) return 'time';
+    if (/비용|가격|견적|금액|돈|수수료|세금|월세|보증금|단가/.test(t)) return 'cost';
+    if (/차이|비교|다르|vs|VS|선택|고르|어느/.test(t)) return 'compare';
+    if (/실수|주의|위험|문제|오해|잘못|피해|분쟁|하자|부작용/.test(t)) return 'caution';
+    if (/방법|어떻게|순서|절차|준비|체크|관리법/.test(t)) return 'how';
+    return 'standard';
+  }
+  function shortCap(text, max = 16) {
+    const t = String(text).replace(/["'“”]/g, '').replace(/[.,!?]$/, '').trim();
+    if ([...t].length <= max) return t;
+    const words = t.split(/\s+/);
+    let out = '';
+    for (const w of words) {
+      if ([...(out + ' ' + w).trim()].length > max - 1) break;
+      out = (out + ' ' + w).trim();
+    }
+    return (out || [...t].slice(0, max - 1).join('')) + '…';
+  }
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  async function copyText(text) {
+    const t = String(text || '').trim();
+    if (!t) { toast('복사할 내용이 없습니다'); return; }
+    try {
+      await navigator.clipboard.writeText(t);
+      toast('복사했습니다 — 그대로 붙여넣으세요');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('복사했습니다 — 그대로 붙여넣으세요'); }
+      catch (e2) { toast('복사가 막혔습니다. 본문을 직접 선택해 주세요'); }
+      ta.remove();
+    }
+  }
+
+  /* ---------- cards ---------- */
+  function card(title, body, note) {
+    return `<article class="card">
+      <header><h4>${esc(title)}</h4>
+        <div class="card-tools">
+          <button type="button" data-copy>복사</button>
+          <button type="button" data-ai>✦ AI</button>
+        </div>
+      </header>
+      <div class="card-body" contenteditable="true" spellcheck="false">${esc(body)}</div>
+      ${note ? `<p class="card-note">${note}</p>` : ''}
+    </article>`;
+  }
+  function render(tab, cards) {
+    const box = $('#out-' + tab);
+    box.innerHTML = cards.join('');
+  }
+
+  /* ---------- state ---------- */
+  const KEY_STATE = 'shortsMaker.v1';
+  const KEY_AI = 'shortsMaker.ai';
+  const FIELDS = ['fIndustry', 'fName', 'fTopic', 'fAudience', 'p1Length', 'p1Case', 'p1Cta',
+    'p2Channel', 'p2Cost', 'p2Editor', 'p2Color', 'p2Font', 'p2Bgm', 'p2Fps', 'p2Fix', 'p2Due', 'p2Ref',
+    'p3Price1', 'p3Price4', 'p3Price8', 'p3Days', 'p3Fix',
+    'p4Situation', 'p4Price', 'p4Monthly',
+    'p5Company', 'p5Channel', 'p5Months', 'p5Count', 'p5Price', 'p5Cost', 'p5Extra', 'p5Start', 'p5Contact'];
+
+  function saveState() {
+    const data = {};
+    FIELDS.forEach((id) => { const el = $('#' + id); if (el) data[id] = el.value; });
+    data._platform = (document.querySelector('input[name=platform]:checked') || {}).value;
+    data._tone = (document.querySelector('input[name=tone]:checked') || {}).value;
+    data._briefOpen = $('#btnBrief').getAttribute('aria-expanded');
+    try { localStorage.setItem(KEY_STATE, JSON.stringify(data)); } catch (e) {}
+  }
+  function loadState() {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY_STATE) || '{}'); } catch (e) {}
+    FIELDS.forEach((id) => { const el = $('#' + id); if (el && data[id] !== undefined) el.value = data[id]; });
+    if (data._platform) { const r = $(`input[name=platform][value="${data._platform}"]`); if (r) r.checked = true; }
+    if (data._tone) { const r = $(`input[name=tone][value="${data._tone}"]`); if (r) r.checked = true; }
+    if (data._briefOpen === 'false') setBrief(false);
+  }
+  function getAI() {
+    try { return Object.assign({ provider: 'none', model: '', key: '' }, JSON.parse(localStorage.getItem(KEY_AI) || '{}')); }
+    catch (e) { return { provider: 'none', model: '', key: '' }; }
+  }
+
+  /* ---------- context ---------- */
+  function getCtx() {
+    const key = $('#fIndustry').value || 'clinic';
+    const ind = IND[key] || IND.clinic;
+    let topic = $('#fTopic').value.trim();
+    if (!topic) { topic = ind.topics[0]; $('#fTopic').value = topic; }
+    const tone = (document.querySelector('input[name=tone]:checked') || {}).value || 'trust';
+    const platform = (document.querySelector('input[name=platform]:checked') || {}).value || 'youtube';
+    return {
+      ind, key, tone, platform, topic,
+      type: topicType(topic),
+      call: ind.call,
+      place: ind.place,
+      audience: $('#fAudience').value.trim() || ind.aud,
+      name: $('#fName').value.trim() || ('○○' + ind.short),
+      len: parseInt($('#p1Length').value, 10) || 40
+    };
+  }
+
+  /* ---------- 1. 기획·대본 ---------- */
+  const SPEED = 7.0;                                   // 숏폼 낭독 기준 (자/초)
+  const charDur = (s) => String(s).length / SPEED + 0.35;
+  const firstSentence = (s) => {
+    const m = String(s).match(/^(.{16,}?[.!?])\s/);
+    return m ? m[1] : String(s);
+  };
+  const fmtT = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+  function generatePlan() {
+    const c = getCtx();
+    const pts = (POINTS[c.type] || POINTS.standard)[c.tone];
+    const hooks = HOOKS[c.tone];
+    const target = c.len;
+
+    /* 후킹 3안 */
+    const hookText = hooks.map((h, i) => {
+      const open = fill(h.open, c);
+      return `[안 ${i + 1}] ${open}\n· 자막(첫 3초): "${h.cap}"\n· 왜 통하는지: ${h.why}`;
+    }).join('\n\n');
+
+    /* 대본 — 목표 길이에 맞춰 문장을 줄이고 시간을 계산 */
+    const ctaText = $('#p1Cta').value === 'auto'
+      ? fill(c.ind.ctaAuto, c)
+      : fill(CTA[$('#p1Cta').value][c.tone], c);
+
+    const prop = c.ind.props[0];
+    const hookMain = fill(hooks[0].open, c);
+    const caseLine = $('#p1Case').value.trim();
+    const entries = [
+      { role: '훅', screen: `정면 클로즈업 · 눈높이 · 배경에 ${prop}`, cap: hooks[0].cap, line: hookMain },
+      { role: '문제 제기', screen: '같은 구도 유지, 살짝 당겨서', cap: '여기서 갈립니다', line: fill(PROBLEM[c.tone], c) }
+    ];
+    pts.forEach((p, i) => {
+      const line = fill(p[1], c) + (i === 1 && caseLine ? ` 최근에는 ${caseLine} 같은 경우도 있었습니다.` : '');
+      entries.push({ role: `포인트 ${i + 1}`, screen: i === 0 ? '손으로 포인트를 짚는 제스처' : '필요하면 차트·모델을 화면에 반쯤', cap: p[0], line });
+    });
+    entries.push({ role: '정리', screen: '정면, 또박또박', cap: shortCap(fill('핵심은 {A}', c), 18), line: fill(SUMMARY[c.tone], c) });
+    entries.push({ role: '마무리', screen: '정면, 미소', cap: shortCap(ctaText, 18), line: ctaText });
+
+    const totalOf = () => entries.reduce((s, e) => s + charDur(e.line), 0);
+    if (totalOf() > target + 3) entries.forEach((e) => { if (e.role.indexOf('포인트') === 0) e.line = firstSentence(e.line); });
+    if (totalOf() > target + 3) { const i = entries.findIndex((e) => e.role === '포인트 3'); if (i > -1) entries.splice(i, 1); }
+    if (totalOf() > target + 3) entries[1].line = firstSentence(entries[1].line);
+    if (totalOf() > target + 3) { const i = entries.findIndex((e) => e.role === '정리'); entries[i].line = firstSentence(entries[i].line); }
+    if (totalOf() > target + 3) { const i = entries.length - 1; entries[i].line = firstSentence(entries[i].line); }
+
+    let acc = 0;
+    const rows = entries.map((e) => {
+      const d = Math.max(2, Math.round(charDur(e.line)));
+      const st = Math.round(acc);
+      acc += d;
+      return { role: e.role, screen: e.screen, cap: e.cap, line: e.line, st, en: Math.round(acc) };
+    });
+
+    const script = rows.map((r) =>
+      `[${fmtT(r.st)}–${fmtT(r.en)}]  ${r.role}\n  · 화면: ${r.screen}\n  · 자막: "${r.cap}"\n  · 내레이션: "${r.line}"`
+    ).join('\n\n');
+
+    const narrationChars = rows.map((r) => r.line).join('').length;
+    const totalSec = rows.length ? rows[rows.length - 1].en : 0;
+    const gap = target - totalSec;
+    const fit = Math.abs(gap) <= 3
+      ? `총 ${totalSec}초 — 목표 ${target}초(±3초)에 맞습니다`
+      : gap > 0
+        ? `총 ${totalSec}초 — 목표보다 ${gap}초 짧습니다. 사례나 강조 문장을 한 줄 넣으면 ${target}초에 맞습니다`
+        : `총 ${totalSec}초 — 목표보다 ${-gap}초 깁니다. 포인트를 하나 빼거나 문장을 줄이세요`;
+    const scriptFull = `■ ${c.topic} · ${target}초 대본 (${PLATFORM[c.platform].label} / ${TONE_LABEL[c.tone]})\n\n${script}\n\n──────────────\n${fit}\n내레이션 ${narrationChars}자 · 자막 ${rows.length}컷 · 낭독 속도 1초에 약 ${SPEED}자 기준\n${PLATFORM[c.platform].label} 권장 길이 ${PLATFORM[c.platform].len}, 화면 비율 ${PLATFORM[c.platform].ratio}`;
+
+    /* 촬영 체크리스트 */
+    const shoot = `■ ${c.call} 촬영 체크리스트 — 준비 2분 + 촬영 3분 = 5분\n\n[1] 준비 (2분)\n□ 창문을 등지지 말고, 얼굴 정면에 빛이 오게 서기\n□ 휴대폰 세로(9:16) 고정 — 삼각대나 책상 위에 세우기\n□ 렌즈를 한 번 닦기 (화면이 뿌옇게 나오는 원인 1순위)\n□ 무선 이어폰 마이크 사용 권장 (유선은 옷 스치는 소리가 들어갑니다)\n□ 배경은 ${c.ind.props.join(', ')} 중 한 곳, 뒤로 사람이 지나가지 않게\n□ 복장은 근무복(가운·정장), 무늬보다 단색\n□ 에어컨·선풍기 소리 끄기\n\n[2] 촬영 (3분)\n□ 카메라 눈높이, 상반신이 화면의 60% 정도 차게\n□ 대본은 화면 위쪽에 띄우고, 눈은 카메라 렌즈를 보기\n□ 한 문장 끝나면 2초 쉬기 (편집할 여유)\n□ 틀리면 그 문장만 다시 (처음부터 다시 찍지 않기)\n□ 테이크 2회 — 두 번째가 대개 더 자연스럽습니다\n□ 마지막에 3초 정지 (자막 넣을 여유)\n\n[3] 보내기 (1분)\n□ 카카오톡은 '파일'로 전송 (사진·동영상 압축 방지)\n□ 또는 드라이브 링크로 공유\n□ 파일명: ${c.name}_${c.topic.split(/[\s,·]+/)[0]}_날짜\n□ 촬영 일시와 함께 전달`;
+
+    /* 촬영 요청 문자 */
+    const request = `${c.call}, 안녕하세요. ${c.name}입니다.\n이번 영상 촬영 안내드립니다. 준비부터 촬영까지 5분이면 끝납니다.\n\n· 주제: ${c.topic}\n· 분량: ${c.len}초 내외 1편\n· 장소: ${c.ind.place}\n· 복장: 근무복(가운·정장)\n· 준비물: 휴대폰, 무선 이어폰(있으면)\n\n촬영 팁 세 가지\n1. 창문을 등지지 말고 얼굴에 빛이 오게 서 주세요.\n2. 대본은 화면 위쪽에 띄워 두고, 눈은 카메라를 봐 주세요.\n3. 한 문장 끝나면 2초 쉬어 주세요. 편집이 훨씬 깔끔해집니다.\n\n촬영본은 카카오톡 '파일'로 보내주시면 됩니다. 대본과 순서는 따로 정리해 보내드렸습니다.`;
+
+    /* 캡션 */
+    const tags = new Set([...c.ind.hashtags, PLATFORM[c.platform].tag.replace('#', '')]);
+    c.topic.split(/[\s,·]+/)
+      .map((w) => w.replace(/[^\w가-힣]/g, ''))
+      .filter((w) => [...w].length >= 2 && [...w].length <= 6 && !/^\d+$/.test(w))
+      .filter((w) => !/(에|을|를|은|는|이|가|로|으로|의|와|과|도|만|야|여)$/.test(w))
+      .slice(0, 3)
+      .forEach((w) => tags.add(w));
+    const caption = `${hooks[0].cap}\n\n${c.topic} — ${c.ind.label} ${c.call}이 직접 설명합니다.\n${ctaText}\n\n${[...tags].filter(Boolean).map((t) => '#' + t).join(' ')}`;
+
+    render('plan', [
+      card('① 3초 후킹 멘트 3안', hookText, `팁: 같은 대본으로 <b>안 1·2·3을 각각 다른 영상</b>으로 찍으면, 반응이 좋은 후킹이 데이터로 남습니다.`),
+      card('② 대본 (목표 ' + c.len + '초 · 장면·자막·내레이션)', scriptFull, `화면·자막·내레이션을 나눠 두었습니다. 대본은 <b>${c.call}</b>에게 그대로 보내면 됩니다. 의학·법률 사실은 ${c.call} 확인 후 확정하세요.`),
+      card('③ 고객 촬영 체크리스트 (5분)', shoot, `이 체크리스트는 그대로 복사해 메신저로 보내면 됩니다.`),
+      card('④ 고객에게 보내는 촬영 요청 문자', request, `첫 줄의 이름과 장소만 확인해서 보내세요.`),
+      card('⑤ 업로드 캡션·해시태그', caption, `${PLATFORM[c.platform].label} 기준입니다. ${PLATFORM[c.platform].note}`),
+      card('⑥ 이번 편 점검 — 전문직 광고 규제', `${c.ind.risk}\n\n[확인할 것]\n□ 대본에 치료·결과를 단정하는 문장이 없는가\n□ 최상급 표현(최고·유일)이 없는가\n□ 특정 사례를 일반화하지 않았는가\n□ ${c.call} 확인을 받은 대본인가`, `크몽·숨고 상품 소개와 별개로, <b>영상 자체</b>가 업종 광고 규정을 넘지 않아야 합니다.`)
+    ]);
+    afterGenerate('plan');
+    return c;
+  }
+
+  /* ---------- 2. 편집 브리핑 ---------- */
+  function generateBrief() {
+    const c = getCtx();
+    const ch = $('#p2Channel').value;
+    const cost = $('#p2Cost').value.trim() || '70,000';
+    const editor = $('#p2Editor').value.trim();
+    const color = $('#p2Color').value || '#ffd400';
+    const font = FONTS[$('#p2Font').value] || FONTS.pretendard;
+    const bgm = BGM[$('#p2Bgm').value] || BGM.calm;
+    const fps = $('#p2Fps').value;
+    const fix = $('#p2Fix').value;
+    const due = $('#p2Due').value;
+    const ref = $('#p2Ref').value.trim() || `${c.ind.label} 채널의 차분한 정보형 톤`;
+
+    const brief = `■ 작업지시서 — ${c.name} / ${c.topic}
+발주: 바어브랩 · 납품처: ${editor || '편집자'} (${CHANNEL[ch]}) · ${new Date().toLocaleDateString('ko-KR')}
+
+[1] 프로젝트 개요
+· 업종: ${c.ind.label}
+· 주제: ${c.topic}
+· 플랫폼: ${PLATFORM[c.platform].label} (${PLATFORM[c.platform].ratio}, ${PLATFORM[c.platform].len} 권장)
+· 러닝타임: ${c.len}초 ±3초 (이 길이를 넘으면 컷)
+· 톤: ${TONE_LABEL[c.tone]} / ${ref}
+
+[2] 소스
+· ${c.call}이 휴대폰으로 촬영한 세로 원본 (1080×1920, 3~5분)
+· 파일: ${c.name}_${c.topic.slice(0, 8)}_날짜.mp4
+· 원본은 자르지 말고 받은 그대로 사용. 촬영본에 없는 장면을 새로 만들지 않습니다.
+
+[3] 컷편집 기준
+· 무음 0.4초 이상은 모두 제거
+· 숨소리·입 소리·옷 스치는 소리 컷
+· 추임새("음", "어", "그") 제거
+· 문장과 문장 사이는 0.2~0.3초만 남기고 붙이기
+· 첫 3초 안에 컷 2회 이상 (정지 화면으로 시작하지 않기)
+· 손 제스처·고개 움직임이 큰 구간은 잘라서 이어 붙이기
+· 점프컷 허용 — 자연스러움보다 리듬 우선
+
+[4] 자막
+· 폰트: ${font}
+· 기본 흰색 + 검정 외곽선 2px, 강조는 ${color}
+· 한 줄 12~14자, 화면당 최대 2줄
+· 위치: 하단에서 18% 위 (플랫폼 UI에 가리지 않게)
+· 핵심 단어만 색 반전 또는 형광 박스
+· 숫자·기간은 별도 자막으로 한 번 더
+· 자막 등장은 말보다 2프레임 빠르게
+
+[5] 사운드
+· BGM: ${bgm}
+· 목소리 -6dB, BGM -20dB 기준 (목소리가 묻히면 BGM을 더 낮춤)
+· 효과음 3~5회 (전환·강조 지점만, 남발 금지)
+· 상업적 이용 가능한 음원만 (유튜브 오디오 라이브러리·아트리스트)
+
+[6] 모션
+· 자막 팝 0.15초, 과한 바운스 금지
+· 강조 구간만 105% 줌인
+· 화면 전환은 컷 위주, 트랜지션은 1~2회
+
+[7] 납품 규격
+· MP4 (H.264), 1080×1920, ${fps}fps, 8~12Mbps
+· 파일명: ${c.name}_${c.topic.slice(0, 8)}_v1.mp4
+· 길이 ${c.len}초 ±3초
+· 자막 없는 클린본 1개 함께 (수정 대비)
+
+[8] 납기·수정
+· 1차 납품: 촬영본 수령 후 D+${due}
+· 수정 ${fix}회 포함, 수정 요청은 타임코드로 전달
+· 수정 범위: 자막 오탈자, 컷 순서, BGM 교체, 색감
+· 범위 밖(대본 재구성, 새 장면 요청)은 별도 안내 후 진행
+
+[9] 확인 요청
+□ 자막 폰트 보유 여부 (없으면 대체 폰트 안내)
+□ 로고·상호 삽입 위치 (첫 3초 / 마지막 3초)
+□ 금지 표현 — 치료 효과 단정, 최상급, 환자 유인 문구는 넣지 않습니다
+□ 효과음·음원 라이선스 확인`;
+
+    const firstMsg = `안녕하세요, 전문직 숏폼 대행 바어브랩입니다.
+아래 조건으로 편집 1편 견적 문의드립니다.
+
+· 소스: 세로 1080×1920 촬영본 3~5분 (원본 그대로)
+· 러닝타임: ${c.len}초 ±3초
+· 작업: 컷편집, 자막(강조 ${color}), BGM, 효과음, 자막 없는 클린본
+· 납품: MP4 1080×1920 ${fps}fps
+· 납기: D+${due} / 수정 ${fix}회
+· 편당 예산: ${cost}원 (부가세 포함 여부 함께 회신 부탁드립니다)
+
+레퍼런스 톤은 ${ref}입니다.
+작업 가능하시면 ① 이 조건에서 가능한지 ② 첫 납품 가능일 ③ 자막 폰트 ④ 추가 비용이 생기는 조건 — 네 가지만 회신 부탁드립니다.`;
+
+    const check = `■ 납품 검수 체크리스트 (${c.name} / ${c.topic})
+
+□ 첫 3초에 훅 자막이 보이는가
+□ 무음·숨소리·추임새가 남아 있지 않은가
+□ 자막 오탈자와 띄어쓰기 (상호·전문용어 우선)
+□ 자막이 하단 UI에 가리지 않는가 (18% 위)
+□ 자막 한 줄이 14자를 넘지 않는가
+□ 컷 전환이 튀거나 소리가 끊기지 않는가
+□ BGM이 목소리를 덮지 않는가
+□ 러닝타임 ${c.len}초 ±3초인가
+□ 금지 표현(치료 보장·최상급·환자 유인)이 없는가
+□ 파일명·해상도·프레임·클린본 확인
+
+※ 한 항목이라도 어긋나면 수정 요청에 타임코드를 함께 적어 보냅니다.`;
+
+    render('brief', [
+      card('① 편집자 작업지시서 (전체 복사)', brief, `이 문서 하나로 <b>컷편집·자막·사운드·납품 규격</b>이 모두 전달됩니다. ${editor ? editor + '님께 ' : ''}그대로 보내세요.`),
+      card('② 편집자에게 보내는 첫 메시지', firstMsg, `${CHANNEL[ch]} 메시지로 바로 보낼 수 있는 짧은 버전입니다.`),
+      card('③ 납품 검수 체크리스트', check, `납품받은 날 이 10개만 확인하면 대부분의 클레임을 막을 수 있습니다.`)
+    ]);
+    afterGenerate('brief');
+  }
+
+  /* ---------- 3. 홍보글 ---------- */
+  function scanBan(text) {
+    const hits = [];
+    BAN_RULES.forEach((rule) => {
+      const re = new RegExp(rule.re.source, 'g');
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const start = Math.max(0, m.index - 14);
+        hits.push({ word: m[0], why: rule.why, ctx: text.slice(start, Math.min(text.length, m.index + m[0].length + 14)).replace(/\n/g, ' ') });
+        if (hits.length > 40) return;
+      }
+    });
+    return hits;
+  }
+
+  function generateMarket() {
+    const c = getCtx();
+    const p1 = comma(num($('#p3Price1').value));
+    const p4 = comma(num($('#p3Price4').value));
+    const p8 = comma(num($('#p3Price8').value));
+    const days = $('#p3Days').value.trim() || '3';
+    const fix = $('#p3Fix').value.trim() || '2';
+
+    const titles = [
+      `${c.ind.short} 숏폼 대행 쇼츠 릴스 기획 편집`,
+      `전문직 숏폼 제작 촬영 가이드까지 대행`,
+      `${c.ind.short} 유튜브 쇼츠 월 4편 기획 편집`,
+      `${c.ind.call} 촬영 5분 숏폼 릴스 제작 대행`,
+      `숏폼 대행 기획 대본 편집자 관리 포함`
+    ];
+    const titleText = titles.map((t, i) => `${i + 1}. ${t}  (${[...t].length}자)`).join('\n');
+
+    const body = `${c.ind.label} ${c.ind.call}이 직접 찍은 짧은 영상으로, 채널에 올릴 숏폼을 만듭니다. 촬영과 편집만 따로 하는 상품이 아니라, 기획과 대본, 촬영 안내, 편집 총괄, 검수까지 맡는 대행 상품입니다.
+
+**이런 분께 추천합니다**
+· 병원·법률·세무·부동산처럼 전문직 채널을 운영하지만 영상에 쓸 시간이 없는 분
+· 원장님이나 대표님이 직접 나오는 짧은 정보 영상이 필요한 분
+· 촬영은 할 수 있지만 대본과 편집을 맡길 곳이 없는 분
+· 매달 같은 톤으로 꾸준히 올리고 싶은 분
+
+**이 상품으로 받는 것**
+· 주제 선정과 기획 (패키지 편수만큼)
+· 첫 3초 후킹 3안과 30~45초 대본 — 장면·자막·내레이션 구분
+· 촬영 체크리스트와 촬영 요청 문자 — 준비부터 촬영까지 5분
+· 편집자 작업지시서 — 컷편집 기준, 자막 스타일, BGM, 납품 규격
+· 편집 총괄과 1차 검수 (오탈자·금지 표현 확인)
+· 업로드용 캡션과 해시태그
+· 수정 ${fix}회
+
+**진행 순서**
+1. 상담 1일 — 업종, 진료·업무 분야, 올리실 주제, 참고 채널을 확인합니다.
+2. 기획·대본 1일 — 후킹 3안과 대본, 촬영 순서를 보냅니다.
+3. 촬영 — ${c.ind.call}이 대본대로 촬영해 보내주시면 됩니다. 5분이면 끝납니다.
+4. 편집 ${days}일 — 편집자에게 작업지시서를 넘기고 결과를 검수합니다.
+5. 납품 — 1차본을 보내고 타임코드로 수정 ${fix}회를 진행합니다.
+
+**의뢰인 준비물**
+업체명과 분야, 이번 달 주제 3~5개(없으면 제가 제안합니다), 촬영 공간 사진 1~2장, 원하시는 톤. 로고와 사진은 있으면 좋고 없어도 됩니다.
+
+**별도로 드는 비용**
+· 촬영 장비와 촬영 인력은 포함되지 않습니다. 촬영은 의뢰인 쪽에서 진행합니다.
+· 유료 음원·폰트를 쓰는 경우 사전에 금액을 알리고 의뢰인 부담으로 진행합니다.
+· 광고 집행비와 매체 운영은 포함되지 않습니다.
+
+**작업 가능 범위**
+숏폼 기획·대본, 촬영 가이드, 편집 지시와 검수, 자막 스타일 설계, 업로드 문구, 월 단위 콘텐츠 운영.
+
+**작업이 어려운 범위**
+· 직접 촬영과 출장 촬영 (별도 견적)
+· 노출 수나 유입 수치를 약속하는 운영
+· 계정 생성과 본인인증 대행
+· 의료·법률 광고 심의 대행 (문구 검수는 도와드립니다)
+· 3D·모션그래픽 중심의 고난도 편집
+
+**수정과 환불**
+수정은 ${fix}회까지 포함입니다. 제 실수로 생긴 문제는 횟수와 상관없이 고칩니다. 대본을 새로 쓰거나 구성을 바꾸는 작업은 착수 전에 금액을 안내합니다.
+취소·환불은 전자상거래법에 따릅니다. 착수 전에는 전액, 착수 후에는 진행된 작업 비율을 공제한 금액을 환불합니다. 촬영본 전달이 늦어지면 납기일도 그만큼 순연됩니다.
+
+**자주 묻는 질문**
+Q. 촬영을 해야 하나요?
+A. 이 상품은 원장님이나 대표님이 직접 촬영한 영상을 기준으로 합니다. 대본과 촬영 순서, 팁을 정리해 드리기 때문에 준비부터 촬영까지 5분이면 끝납니다. 이미 찍어 둔 영상이 있어도 그대로 사용할 수 있습니다.
+
+Q. 한 편에 얼마나 걸리나요?
+A. 촬영본을 받은 뒤 ${days}영업일 안에 1차본을 보냅니다. 수정 ${fix}회를 포함해 최종 5영업일 안에 마무리됩니다.
+
+Q. 편집만 맡길 수 있나요?
+A. 가능합니다. 다만 이 상품은 기획·대본·검수까지 포함한 대행 상품이라, 편집만 원하시면 상담에서 범위를 줄이고 금액을 조정해 안내합니다.
+
+Q. 세금계산서 발행이 되나요?
+A. 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 필요하신 서류가 있으면 상담에서 협의해 안내합니다.
+
+Q. 병원·법률 광고 규제는 어떻게 처리하나요?
+A. 치료 효과 단정이나 환자 유인으로 읽힐 수 있는 표현은 대본과 자막에서 빼고 작업합니다. 확정 전에 대본을 보내고 확인을 받습니다.`;
+
+    const faq = `Q1. 촬영을 꼭 해야 하나요?
+A. 원장님이나 대표님이 직접 촬영한 영상을 기준으로 합니다. 준비부터 촬영까지 5분이면 끝나고, 대본과 순서를 정리해 드립니다. 이미 찍어 둔 영상도 사용할 수 있습니다.
+
+Q2. 수정은 몇 번까지 되나요?
+A. ${fix}회까지 포함입니다. 타임코드와 함께 요청하시면 그 부분만 고칩니다. 대본을 새로 쓰는 작업은 별도로 안내합니다.
+
+Q3. 대본은 제가 써야 하나요?
+A. 아닙니다. 주제만 정해 주시면 후킹 3안과 대본, 촬영 순서를 만들어 드립니다. ${c.ind.call}이 확인하고 사실관계만 봐 주시면 됩니다.
+
+Q4. 세금계산서 발행이 되나요?
+A. 바어브랩은 간이과세자로 발행이 어렵습니다. 필요 서류가 있으면 상담에서 협의해 안내합니다.
+
+Q5. 월 단위로 계속 맡길 수 있나요?
+A. 가능합니다. 월 4편 ${p4}원, 월 8편 ${p8}원이며, 매달 마지막 주에 다음 달 주제를 함께 정합니다.`;
+
+    const soomgo = `[한 줄 소개]
+${c.ind.short} 숏폼을 기획·대본·편집 총괄까지, 촬영본을 받은 뒤 ${days}영업일에 맞춰 드립니다.
+
+[서비스 상세설명]
+${c.ind.label} 원장님·대표님이 직접 찍은 세로 영상으로 숏폼을 만듭니다. 촬영을 대신하는 상품이 아니라, 기획과 대본, 촬영 안내, 편집 총괄, 검수까지 맡는 대행 상품입니다.
+
+주제를 정하고 첫 3초 후킹 3안과 30~45초 대본을 만든 뒤, 촬영 체크리스트와 요청 문자를 보내드립니다. 촬영본을 받으면 편집자에게 작업지시서를 넘기고 자막·컷편집·BGM·납품 규격을 검수합니다. 마지막에 업로드용 캡션과 해시태그까지 정리합니다.
+
+1편은 ${p1}원(수정 ${fix}회, ${days}영업일), 월 4편은 ${p4}원입니다. 세금계산서는 발행이 어려운 대신 필요 서류를 협의해 안내합니다. 촬영 장비와 출장 촬영은 포함되지 않습니다.
+
+[첫 답장]
+안녕하세요, 바어브랩입니다. 요청서 잘 봤습니다.
+${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}회)에 진행합니다.
+① 업종과 진료·업무 분야 ② 이번 달 주제 3~5개 ③ 원하시는 톤 ④ 희망 업로드일 — 네 가지만 알려주시면 오늘 안에 범위와 일정을 정리해 보냅니다.`;
+
+    const scanText = titles.join(' ') + '\n' + body + '\n' + faq;
+    const hits = scanBan(scanText);
+    const scan = hits.length
+      ? `검사 대상: 제목 5종 + 서비스 소개 + FAQ 5종\n결과: ${hits.length}건 발견 — 수정 후 다시 검사하세요.\n\n` +
+        hits.slice(0, 12).map((h) => `· "${h.word}" (${h.why})\n   … ${h.ctx} …`).join('\n') +
+        `\n\n대체 표현: 최고 → "직접 확인한", 최대 → "최대 N편"(범위 명시), 보장 → "안내드립니다", 무제한 → "N회", 100% → "대부분" 또는 삭제.`
+      : `검사 대상: 제목 5종 + 서비스 소개 + FAQ 5종\n결과: 통과 — 금지어 0건\n\n[확인한 항목]\n□ 최상급·절대 표현(최고·최대·최초·유일) — 없음\n□ 범위 없는 100%·무제한 — 없음\n□ 결과 보장 표현 — 없음\n□ 전화·메일·SNS·외부 링크·QR — 없음\n□ 가격과 포함 범위 표기 — 있음 (1편·월 4편·월 8편 모두 금액 표기)\n□ 제목·썸네일 문구 일치 — 직접 확인 필요 (썸네일 문구를 제목 1번과 같게)\n□ 한 상품에 다른 성격의 작업 — 없음 (촬영은 '어려운 범위'로 분리)\n\n※ 이미지에 전화번호·링크·QR이 들어가면 반려됩니다. 썸네일도 같은 기준으로 확인하세요.`;
+
+    render('market', [
+      card('① 크몽 제목 5종', titleText, `10~30자 안에서 골랐습니다. 썸네일에 들어갈 문구는 <b>1번 제목</b>과 같게 맞추세요.`),
+      card('② 크몽 서비스 소개 본문 (복붙용)', body, `금액·기간·포함 범위가 모두 숫자로 들어가 있습니다. 가격을 바꾸면 이 본문의 숫자도 함께 고치세요.`),
+      card('③ 자주 묻는 질문 5종', faq, `크몽 FAQ 칸에 그대로 붙여넣으면 됩니다.`),
+      card('④ 숨고 프로필·상세설명·첫 답장', soomgo, `숨고는 상품 진열이 아니라 견적 구조라, <b>첫 답장</b>이 수주를 가릅니다.`),
+      card('⑤ 크몽 금지어 검사', scan, `검사는 생성한 제목·본문·FAQ만 대상으로 합니다. 상세 이미지에 들어간 글자는 눈으로 한 번 더 확인하세요.`)
+    ]);
+    afterGenerate('market');
+  }
+
+  /* ---------- 4. 문의 답변 ---------- */
+  function generateReply() {
+    const c = getCtx();
+    const price = comma(num($('#p4Price').value) || 199000);
+    const monthly = comma(num($('#p4Monthly').value) || 690000);
+    const sit = $('#p4Situation').value;
+
+    const all = {
+      price: ['단가·견적 문의', `안녕하세요, ${c.name}입니다. 문의 주셔서 감사합니다.
+
+1편 기준 ${price}원입니다. 포함 범위는 이렇습니다.
+· 기획과 대본 1편 (첫 3초 훅 포함)
+· 촬영 가이드와 대본 전달 — 준비부터 촬영까지 5분
+· 편집 총괄 (컷편집·자막·BGM·효과음)
+· 1차 검수와 자막 오탈자 확인
+· 수정 2회
+· 업로드용 캡션과 해시태그
+
+꾸준히 올리실 계획이면 월 4편 ${monthly}원을 권합니다. 편당으로 나누면 조금 낮아지고, 매달 같은 톤으로 이어갈 수 있습니다.
+
+지금 채널 상황과 올리실 주제를 알려주시면, 어떤 순서로 만드는 게 좋을지 정리해 드리겠습니다.`, '금액을 먼저 말하고 포함 범위를 붙이면 "왜 이 가격인지"가 설명됩니다.'],
+      shooting: ['촬영 부담 문의', `촬영은 ${c.call}이 직접 하시는 게 맞습니다. 대신 오래 걸리지 않습니다.
+
+· 준비 2분: 밝은 곳, 세로 고정, 렌즈 닦기
+· 촬영 3분: 대본 한 문장씩, 문장 사이 2초 여백, 테이크 2회
+
+저희가 대본과 촬영 순서를 정리해 드리고, 촬영본을 받은 뒤 편집과 검수를 맡습니다. 처음 한 편은 화면을 공유하며 함께 진행하시면 다음부터는 혼자서도 하실 수 있습니다.
+
+카메라 앞에 서는 게 부담되시면, 촬영 없이 진료실·장비 사진과 자막으로 구성하는 방식도 가능합니다. 원하시는 방향을 알려주세요.`, '"5분"이라는 구체적인 시간을 먼저 주면 부담이 줄어듭니다.'],
+      tax: ['세금계산서·간이과세 안내', `바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 이 점 먼저 말씀드립니다.
+
+대신 이렇게 진행할 수 있습니다.
+· 거래명세서와 입금 확인서를 드립니다.
+· 필요하신 서류가 있으면 미리 알려주시면 협의해 준비하겠습니다.
+· 세금계산서가 필요한 경우, 견적에서 조정해 안내드립니다.
+
+법인 카드나 지출 증빙이 필요하시면 결제 방식도 함께 맞춰 드리겠습니다. 진행에 문제가 없는지 먼저 확인 부탁드립니다.`, '세금계산서는 나중에 문제가 되기 쉬운 항목입니다. 첫 답장에서 먼저 꺼내는 편이 안전합니다.'],
+      monthly: ['월 계약 제안', `지금은 1편으로 반응을 보시고, 반응이 있으면 월 4편으로 늘리시는 순서를 권합니다.
+
+월 4편 ${monthly}원 기준으로 이렇게 진행합니다.
+· 매주 1편씩, 같은 톤으로
+· 주제는 4주치를 한 번에 정리 (하루에 2편씩 찍으면 촬영 시간이 줄어듭니다)
+· 매달 마지막 주에 다음 달 주제 회의 30분
+· 캡션·해시태그와 업로드 순서 정리까지 포함
+
+첫 달은 1편으로 톤을 맞추고, 두 번째 달부터 4편으로 가는 방식도 가능합니다. 어느 쪽이 편하신지 알려주세요.`, '1편 → 월 4편으로 올리는 두 단계 제안이 가장 승낙률이 높습니다.'],
+      revision: ['수정 요청·재촬영', `수정은 2회까지 포함입니다.
+
+이렇게 알려주시면 빠릅니다.
+· 타임코드와 함께 (예: 0:12 "이 자막 색 바꿔 주세요")
+· 한 번에 모아서 (나눠서 주시면 순서가 섞입니다)
+
+자막 오탈자, 컷 순서, BGM 교체는 수정 범위에 포함됩니다. 대본을 새로 쓰거나 구성을 바꾸는 경우는 새 작업으로 보고 미리 금액을 안내드립니다.
+
+촬영본에 문제가 있어 다시 찍어야 하는 경우는 수정이 아니라 재촬영으로 안내드립니다.`, '타임코드로 받으면 수정이 한 번에 끝납니다. 기준을 먼저 알려 주세요.'],
+      schedule: ['일정·납기 문의', `촬영본을 받은 날 기준으로 3영업일 안에 1차본을 보냅니다. 수정까지 포함한 최종본은 5영업일 안에 드립니다.
+
+· 오전에 촬영본을 받으면 그날 대본 확인까지 진행합니다.
+· 급하신 경우 급행으로 조정할 수 있고, 일정과 금액을 함께 안내드립니다.
+
+업로드 날짜가 정해져 있으시면 먼저 알려주세요. 그 날짜에 맞춰 역순으로 일정을 잡겠습니다.`, '납기는 "촬영본을 받은 날 기준"으로 말해야 분쟁이 없습니다.'],
+      start: ['첫 상담 마무리(자료 요청)', `진행하시면 네 가지만 보내주시면 됩니다.
+
+1. 업체명과 진료·업무 분야
+2. 이번 달 주제 3~5개 (없으면 제가 제안드립니다)
+3. 촬영 배경이 될 공간 사진 1~2장
+4. 원하시는 톤 (차분한 정보형 / 친근한 설명 / 짧고 강한 팩트형)
+
+보내주시면 2일 안에 1편 대본과 촬영 순서를 드리고, 촬영 후 3영업일 안에 1차본을 보냅니다.
+첫 편은 화면을 공유하며 함께 보면 이후가 훨씬 수월합니다.`, '네 가지만 요청하면 "준비할 게 많다"는 부담이 줄어듭니다.']
+    };
+
+    const keys = sit === 'all' ? Object.keys(all) : [sit];
+    render('reply', keys.map((k, i) => card(`①`.replace('①', ['①', '②', '③', '④', '⑤', '⑥', '⑦'][i] || '·') + ' ' + all[k][0], all[k][1], all[k][2])));
+    afterGenerate('reply');
+  }
+
+  /* ---------- 5. 제안서·견적 ---------- */
+  function calcFee(total, ch) {
+    if (ch !== 'kmong') return { fee: 0, net: total, pct: 0 };
+    const t1 = Math.min(total, 700000);
+    const t2 = Math.max(0, Math.min(total, 2000000) - 700000);
+    const t3 = Math.max(0, total - 2000000);
+    const svc = t1 * 0.164 + t2 * 0.094 + t3 * 0.044;
+    const fee = Math.round((svc + total * 0.033) * 1.1);
+    return { fee, net: total - fee, pct: total ? (fee / total) * 100 : 0 };
+  }
+
+  function generateQuote() {
+    const c = getCtx();
+    const company = $('#p5Company').value.trim() || c.name;
+    const ch = $('#p5Channel').value;
+    const months = parseInt($('#p5Months').value, 10) || 3;
+    const count = Math.max(1, num($('#p5Count').value) || 4);
+    const price = num($('#p5Price').value) || 172500;
+    const cost = num($('#p5Cost').value);
+    const extra = num($('#p5Extra').value);
+    const start = $('#p5Start').value.trim() || '협의';
+    const contact = $('#p5Contact').value.trim();
+
+    const total = count * price;
+    const f = calcFee(total, ch);
+    const outsource = count * cost;
+    const profit = f.net - outsource - extra;
+    const margin = f.net ? (profit / f.net) * 100 : 0;
+    const hours = count * 1.5 + 2;
+    const hourly = hours ? profit / hours : 0;
+    const perEp = count ? profit / count : 0;
+
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+    const weekPlan = count >= 8
+      ? `<tr><td>1주차</td><td>주제 회의 · 대본 ${Math.ceil(count / 4)}편 · 촬영 안내</td><td>${Math.ceil(count / 4)}편</td></tr>
+         <tr><td>2주차</td><td>편집 검수 · 업로드 문구</td><td>${Math.ceil(count / 4)}편</td></tr>
+         <tr><td>3주차</td><td>대본 ${Math.ceil(count / 4)}편 · 촬영 안내</td><td>${Math.ceil(count / 4)}편</td></tr>
+         <tr><td>4주차</td><td>편집 검수 · 다음 달 주제 회의</td><td>${count - Math.ceil(count / 4) * 3}편</td></tr>`
+      : `<tr><td>1주차</td><td>주제 회의 · 대본 ${count}편 · 촬영 안내</td><td>${count}편</td></tr>
+         <tr><td>2~4주차</td><td>매주 1편 편집 검수 · 업로드 문구 · 수정</td><td>주 1편</td></tr>
+         <tr><td>마지막 주</td><td>성과 정리 · 다음 달 주제 회의 30분</td><td>—</td></tr>`;
+
+    const docHTML = `
+<div class="doc-brand">VAEVELAB · 바어브랩</div>
+<h1>${esc(company)} 숏폼 콘텐츠 대행 제안서</h1>
+<p class="doc-sub">${dateStr} · 제안 바어브랩 · ${esc(c.ind.label)} / ${esc(c.topic)}</p>
+
+<h2>1. 제안 요약</h2>
+<table>
+  <tr><th>월 제작 편수</th><td>${count}편</td><th>편당 단가</th><td class="num">${comma(price)}원</td></tr>
+  <tr><th>월 금액</th><td class="num">${comma(total)}원</td><th>계약 기간</th><td>${months}개월</td></tr>
+  <tr><th>첫 납품</th><td>촬영본 수령 후 3영업일</td><th>시작 희망일</th><td>${esc(start)}</td></tr>
+</table>
+<p>${esc(company)}의 전문성을 짧은 영상으로 꾸준히 쌓는 것을 목표로 합니다. 촬영은 ${esc(c.call)}이 5분 안에 끝내고, 기획·대본·편집 총괄·검수는 저희가 맡는 방식입니다.</p>
+
+<h2>2. 제안 배경</h2>
+<ul>
+  <li>${esc(c.ind.label)} 고객은 긴 설명보다 짧은 영상으로 정보를 확인합니다. 검색과 추천 영역에서 반복 노출이 쌓이면 상담 전에 신뢰가 먼저 만들어집니다.</li>
+  <li>원장님이 직접 설명하는 영상은 광고보다 거부감이 낮습니다. 다만 촬영·편집·업로드를 한 사람이 계속 하기는 어렵습니다.</li>
+  <li>그래서 촬영은 짧게, 기획과 편집은 대행으로 나누는 방식이 오래 갑니다.</li>
+</ul>
+
+<h2>3. 포함 범위</h2>
+<ul>
+  <li>월 ${count}편 주제 선정과 기획</li>
+  <li>첫 3초 후킹 3안 + 30~45초 대본 (장면·자막·내레이션 구분)</li>
+  <li>촬영 체크리스트와 촬영 요청 문자 — 준비부터 촬영까지 5분</li>
+  <li>편집자 작업지시서 (컷편집 기준, 자막 스타일, BGM, 납품 규격)</li>
+  <li>편집 총괄과 1차 검수 (오탈자·금지 표현 확인)</li>
+  <li>업로드용 캡션과 해시태그</li>
+  <li>편당 수정 2회 (타임코드 기준)</li>
+  <li>월 1회 주제 회의 30분</li>
+</ul>
+
+<h2>4. 진행 방식</h2>
+<ul>
+  <li><b>① 주제 회의</b> — 월 1회 30분. 다음 달 주제와 우선순위를 정합니다.</li>
+  <li><b>② 대본 전달</b> — 편당 후킹 3안과 대본, 촬영 순서를 보냅니다.</li>
+  <li><b>③ 촬영</b> — ${esc(c.call)}이 대본대로 촬영해 전달합니다. 하루에 2편씩 묶어 찍으면 시간이 줄어듭니다.</li>
+  <li><b>④ 편집·검수</b> — 편집자에게 작업지시서를 넘기고, 자막·컷·사운드·규격을 검수합니다.</li>
+  <li><b>⑤ 납품·업로드</b> — 1차본 전달, 수정 2회, 캡션·해시태그 정리까지.</li>
+</ul>
+
+<h2>5. 일정</h2>
+<table>
+  <tr><th>기간</th><th>내용</th><th>납품</th></tr>
+  ${weekPlan}
+</table>
+
+<h2>6. 비용</h2>
+<table>
+  <tr><th>항목</th><th>내용</th><th>금액</th></tr>
+  <tr><td>월 제작비</td><td>${count}편 × ${comma(price)}원</td><td class="num">${comma(total)}원</td></tr>
+  <tr><td>계약 기간</td><td>${months}개월</td><td class="num">${comma(total * months)}원</td></tr>
+  <tr><td>결제 방식</td><td>월 선결제 또는 ${ch === 'kmong' ? '크몽 안전결제' : '계약 시 협의'}</td><td>—</td></tr>
+</table>
+<p>표기 금액은 부가세 포함 기준입니다. 촬영 장비·출장 촬영·광고 집행비는 포함되지 않습니다.</p>
+
+<h2>7. 준비물</h2>
+<ul>
+  <li><b>${esc(company)}</b>: 업체명과 분야, 월 주제 후보 3~5개, 촬영 공간 사진 1~2장, 로고(있으면), 원하는 톤</li>
+  <li><b>바어브랩</b>: 기획·대본, 촬영 안내, 편집 지시와 검수, 업로드 문구, 월 주제 회의</li>
+</ul>
+
+<h2>8. 유의 사항</h2>
+<ul>
+  <li><b>세금계산서</b>: 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 거래명세서와 입금 확인서로 갈음하고, 필요 서류는 협의해 준비합니다.</li>
+  <li><b>광고 규제</b>: ${esc(c.ind.risk)}</li>
+  <li><b>수정 범위</b>: 편당 2회. 자막 오탈자·컷 순서·BGM 교체는 포함, 대본 재구성과 재촬영은 별도 안내 후 진행합니다.</li>
+  <li><b>저작권</b>: 완성 영상의 사용권은 ${esc(company)}에 있습니다. 음원·폰트는 상업적 이용이 가능한 것으로 사용합니다.</li>
+  <li><b>성과</b>: 노출 수와 유입 수치를 약속하지 않습니다. 콘텐츠의 양과 톤을 꾸준히 유지하는 것을 기준으로 합니다.</li>
+</ul>
+
+<h2>9. 다음 단계</h2>
+<p>① 이 제안서에서 조정할 항목 회신 → ② 계약 기간·결제 방식 확정 → ③ 주제 회의 일정 잡기 → ④ 첫 대본 전달.</p>
+
+<div class="doc-foot">
+바어브랩 · 전문직 숏폼 대행<br>
+${contact ? '연락처 ' + esc(contact) + ' · ' : ''}${dateStr} 작성
+</div>`;
+
+    $('#printDoc').innerHTML = docHTML;
+
+    const calcText = `[월 기준 손익 — ${CHANNEL[ch]}]
+매출            ${comma(total)}원  (${count}편 × ${comma(price)}원)
+채널 수수료     -${comma(f.fee)}원${ch === 'kmong' ? `  (${f.pct.toFixed(1)}%)` : '  (숨고는 고객이 결제 수수료를 부담)'}
+실수령          ${comma(f.net)}원
+편집 외주비     -${comma(outsource)}원  (${count}편 × ${comma(cost)}원)
+기타 비용       -${comma(extra)}원
+──────────────────────────
+순이익          ${comma(profit)}원   (마진 ${margin.toFixed(1)}%)
+편당 순이익     ${comma(perEp)}원
+내 작업 시간    약 ${hours}시간  →  시간당 약 ${comma(hourly)}원
+
+[3개월 기준]
+매출 ${comma(total * months)}원 · 순이익 ${comma(profit * months)}원
+
+[참고]
+· 크몽 정산: 구매확정 후 2일 안에 정산되고, 출금 신청 후 입금까지 영업일 1~2일이 걸립니다.
+· 크몽 수수료는 70만 원 이하 16.4% + 결제망 3.3% + 부가세 10%로 계산했습니다. 카테고리·쿠폰에 따라 달라질 수 있습니다.
+· 편집자에게 지급하는 금액은 원천세 3.3%를 떼고 보내는 경우가 많으니, 실제 지출은 이 계산보다 조금 적을 수 있습니다.`;
+
+    const call = `${c.call}, 안녕하세요. 바어브랩 대표입니다. 30초만 말씀드리겠습니다.
+
+지금 채널에 올리실 영상은 준비되어 있으신가요?
+촬영은 ${c.call}이 5분이면 끝나고, 대본과 편집은 저희가 맡습니다. 한 달 ${count}편이면 ${comma(total)}원입니다.
+
+우선 1편만 해 보시고 판단하셔도 됩니다. 이번 주에 주제 세 개만 정해 주시면, 다음 주에 첫 대본을 들고 오겠습니다.`;
+
+    const docSummary = `[제안서 요약] ${company} · ${c.ind.label}
+${dateStr}
+
+· 월 제작 : ${count}편 (편당 ${comma(price)}원)
+· 월 금액 : ${comma(total)}원 (부가세 포함)
+· 계약 기간 : ${months}개월
+· 첫 납품 : 촬영본 수령 후 3영업일
+· 시작 희망일 : ${start}
+
+[포함 범위]
+· 주제 선정과 기획 ${count}편
+· 첫 3초 후킹 3안 + 30~45초 대본 (장면·자막·내레이션 구분)
+· 촬영 체크리스트와 촬영 요청 문자 — 준비부터 촬영까지 5분
+· 편집자 작업지시서와 편집 총괄·검수
+· 업로드용 캡션·해시태그
+· 편당 수정 2회, 월 1회 주제 회의 30분
+
+[진행 방식]
+주제 회의 → 대본 전달 → ${c.call} 촬영(5분) → 편집·검수 → 납품·업로드
+
+[조건]
+· 표기 금액은 부가세 포함입니다.
+· 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 거래명세서로 갈음합니다.
+· 촬영 장비·출장 촬영·광고 집행비는 포함되지 않습니다.
+· 노출 수와 유입 수치는 약속하지 않습니다.
+
+[다음 단계]
+이 제안에서 조정할 항목을 알려주시면 일정과 주제를 확정하겠습니다.`;
+
+    render('quote', [
+      card('① 제안 요약 (메시지·메일용)', docSummary, `아래 <b>제안서 문서</b>가 인쇄·PDF용 본문입니다. 이 카드는 메신저·메일 본문에 바로 붙여넣는 요약본입니다.`),
+      card('② 손익 계산', calcText, `이 금액은 <b>부가세·소득세 별도</b>입니다. 세금까지 빼면 실제 손에 남는 금액은 더 줄어듭니다.`),
+      card('③ 첫 통화·제안 멘트', call, `짧게 말하고 상대가 말하게 하는 것이 핵심입니다. 30초 안에 끊으세요.`)
+    ]);
+    afterGenerate('quote');
+    return { total, profit };
+  }
+
+  function afterGenerate(tab) {
+    saveState();
+    if (window.innerWidth <= 1080) {
+      setBrief(false);
+      const out = $('#panel-' + tab + ' .out');
+      if (out) setTimeout(() => out.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+  }
+
+  /* ---------- AI ---------- */
+  function promptFor(kind, body) {
+    const c = getCtx();
+    return `당신은 한국 전문직 숏폼 대행사 '바어브랩'의 실무 카피라이터입니다. 아래 [원문]을 다음 조건에 맞게 다듬어 주세요.
+
+- 업종: ${c.ind.label}
+- 주제: ${c.topic}
+- 대상: ${c.audience}
+- 플랫폼: ${PLATFORM[c.platform].label}
+- 말투: ${TONE_LABEL[c.tone]}
+- 작업 종류: ${kind}
+
+[지켜야 할 것]
+1. 원문의 구조(제목, 구분선, 목록)를 유지하고, 그대로 복사해 쓸 수 있는 한국어 텍스트만 출력하세요. 설명이나 인사말은 붙이지 마세요.
+2. 사실을 새로 만들지 마세요. 의료·법률·세무에서 결과를 단정하거나 보장하는 표현, 최상급 표현은 쓰지 마세요.
+3. 금액·기간·횟수는 원문에 있는 숫자를 그대로 쓰세요. 임의로 바꾸지 마세요.
+
+[원문]
+${body}`;
+  }
+
+  async function aiRefine(cardEl, btn) {
+    const cfg = getAI();
+    if (cfg.provider === 'none' || !cfg.key) {
+      toast('AI 설정에서 API 키를 먼저 넣어 주세요');
+      openModal();
+      return;
+    }
+    const bodyEl = cardEl.querySelector('.card-body');
+    const title = cardEl.querySelector('h4').textContent;
+    const original = bodyEl.innerText;
+    const prompt = promptFor(title, original);
+    const model = cfg.model || (cfg.provider === 'openai' ? 'gpt-4o-mini' : 'gemini-2.0-flash');
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.textContent = '…';
+    try {
+      let text = '';
+      if (cfg.provider === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.key },
+          body: JSON.stringify({ model, temperature: 0.6, messages: [{ role: 'user', content: prompt }] })
+        });
+        if (!res.ok) throw new Error('OpenAI ' + res.status + ' ' + (await res.text()).slice(0, 160));
+        const j = await res.json();
+        text = (j.choices && j.choices[0] && j.choices[0].message.content) || '';
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.6 } })
+        });
+        if (!res.ok) throw new Error('Gemini ' + res.status + ' ' + (await res.text()).slice(0, 160));
+        const j = await res.json();
+        text = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map((p) => p.text || '').join('');
+      }
+      if (!text.trim()) throw new Error('빈 응답');
+      bodyEl.textContent = text.trim();
+      bodyEl.classList.add('ai-done');
+      toast('AI가 다듬었습니다 — 원문이 필요하면 다시 생성하세요');
+    } catch (e) {
+      toast('AI 호출 실패: ' + (e.message || '알 수 없는 오류'));
+      const note = document.createElement('p');
+      note.className = 'card-note';
+      note.style.color = '#b3261e';
+      note.textContent = 'AI 호출이 막혔습니다(브라우저 보안 또는 키 확인). [AI 프롬프트 복사]로 ChatGPT·Gemini에 붙여넣으면 같은 결과를 얻습니다.';
+      cardEl.appendChild(note);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  }
+
+  /* ---------- settings ---------- */
+  function openModal() {
+    const cfg = getAI();
+    $('#fProvider').value = cfg.provider || 'none';
+    $('#fModel').value = cfg.model || '';
+    $('#fKey').value = cfg.key || '';
+    $('#modal').hidden = false;
+  }
+  function closeModal() { $('#modal').hidden = true; }
+
+  function setBrief(open) {
+    const body = $('#briefBody'), btn = $('#btnBrief');
+    body.style.display = open ? '' : 'none';
+    btn.textContent = open ? '접기' : '펼치기';
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  function refreshPresets() {
+    const ind = IND[$('#fIndustry').value] || IND.clinic;
+    const dl = $('#topicPresets');
+    dl.innerHTML = ind.topics.map((t) => `<option value="${esc(t)}"></option>`).join('');
+    $('#fTopic').placeholder = '예: ' + ind.topics[0];
+    $('#fAudience').placeholder = '예: ' + (ind.key === 'clinic' ? '30~50대 직장인' : ind.aud + ' 30~50대');
+  }
+
+  function sample() {
+    $('#fIndustry').value = 'clinic';
+    $('#fName').value = '라온한의원';
+    $('#fTopic').value = '허리 통증, 병원에 가야 하는 시점';
+    $('#fAudience').value = '40~50대 직장인';
+    const pf = $('input[name=platform][value="youtube"]'); if (pf) pf.checked = true;
+    const tn = $('input[name=tone][value="trust"]'); if (tn) tn.checked = true;
+    refreshPresets();
+    switchTab('plan');
+    generatePlan();
+    toast('예시로 채웠습니다 — 카드를 눌러 바로 고칠 수 있습니다');
+  }
+
+  function switchTab(name) {
+    $$('.tab').forEach((b) => {
+      const on = b.dataset.tab === name;
+      b.setAttribute('aria-selected', String(on));
+    });
+    $$('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
+    saveState();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    $$('.tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    $('#btnBrief').addEventListener('click', () => setBrief($('#btnBrief').getAttribute('aria-expanded') !== 'true'));
+    $('#btnSample').addEventListener('click', sample);
+    $('#btnSettings').addEventListener('click', openModal);
+    $('#btnCloseModal').addEventListener('click', closeModal);
+    $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    $('#btnSaveSettings').addEventListener('click', () => {
+      const cfg = { provider: $('#fProvider').value, model: $('#fModel').value.trim(), key: $('#fKey').value.trim() };
+      try { localStorage.setItem(KEY_AI, JSON.stringify(cfg)); } catch (e) {}
+      closeModal();
+      toast(cfg.provider === 'none' ? '기본 생성만 사용합니다' : 'AI 설정을 저장했습니다');
+    });
+    $('#btnClearData').addEventListener('click', () => {
+      try { localStorage.removeItem(KEY_STATE); localStorage.removeItem(KEY_AI); } catch (e) {}
+      closeModal();
+      toast('저장된 입력을 지웠습니다 — 새로 고치면 초기값으로 돌아갑니다');
+    });
+
+    $('#fIndustry').addEventListener('change', refreshPresets);
+
+    $('#btnPlan').addEventListener('click', generatePlan);
+    $('#btnBriefGen').addEventListener('click', generateBrief);
+    $('#btnMarket').addEventListener('click', generateMarket);
+    $('#btnReply').addEventListener('click', generateReply);
+    $('#btnQuote').addEventListener('click', generateQuote);
+    $('#btnPrint').addEventListener('click', () => {
+      if (!$('#printDoc').innerHTML.trim()) { toast('제안서를 먼저 생성해 주세요'); return; }
+      window.print();
+    });
+
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const b = copyBtn.closest('.card').querySelector('.card-body');
+        copyText(b ? b.innerText : '');
+        return;
+      }
+      const aiBtn = e.target.closest('[data-ai]');
+      if (aiBtn) { aiRefine(aiBtn.closest('.card'), aiBtn); return; }
+
+      const allBtn = e.target.closest('[data-copyall]');
+      if (allBtn) {
+        const tab = allBtn.dataset.copyall;
+        const parts = $$('#out-' + tab + ' .card').map((c) => `■ ${c.querySelector('h4').textContent}\n${c.querySelector('.card-body').innerText.trim()}`);
+        copyText(parts.join('\n\n'));
+        return;
+      }
+      const pBtn = e.target.closest('[data-prompt]');
+      if (pBtn) {
+        const tab = pBtn.dataset.prompt;
+        const parts = $$('#out-' + tab + ' .card').map((c) => `■ ${c.querySelector('h4').textContent}\n${c.querySelector('.card-body').innerText.trim()}`);
+        copyText(promptFor(tab, parts.join('\n\n')));
+      }
+    });
+
+    ['input', 'change'].forEach((ev) => document.addEventListener(ev, (e) => {
+      const t = e.target;
+      if (t && (t.id && FIELDS.indexOf(t.id) >= 0 || t.name === 'platform' || t.name === 'tone')) saveState();
+    }));
+
+    $$('.tab').forEach((b) => b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const list = $$('.tab');
+      const i = list.indexOf(b);
+      const next = e.key === 'ArrowRight' ? (i + 1) % list.length : (i - 1 + list.length) % list.length;
+      list[next].focus(); switchTab(list[next].dataset.tab);
+    }));
+  }
+
+  /* ---------- init ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    refreshPresets();
+    bind();
+    if (!$('#p5Company').value) $('#p5Company').value = $('#fName').value;
+  });
+})();
+</script>
+</body>
+</html>

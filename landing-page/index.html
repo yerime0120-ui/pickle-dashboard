@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바어브랩 AI (VaeveLab AI) — AI 숏폼·영상 자동화 파이프라인</title>
+<meta name="description" content="아이디어 한 줄로 완성되는 쇼핑·유튜브 숏폼 자동화 파이프라인. 3초 후킹 대본, 장면별 AI 비주얼, 자동 TTS·자막, 멀티채널 예약 배포까지 3분.">
+<meta name="theme-color" content="#08080d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="바어브랩 AI (VaeveLab AI) — AI 숏폼·영상 자동화 파이프라인">
+<meta property="og:description" content="대본·비주얼·음성·자막·배포를 한 번에. 크리에이터와 셀러의 3~4시간을 3분으로.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='0.5' stop-color='%2360a5fa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2308080d'/%3E%3Cpath d='M18 20 L32 46 L46 20' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+<!--
+  VaeveLab AI — single-file landing page.
+  · 외부 CDN/폰트 의존성 없음: 인터넷이 없어도 그대로 열립니다.
+  · 문의 이메일은 아래 JS의 CONTACT_EMAIL 한 곳에서 바꾸면 페이지 전체(폼·푸터·텍스트)에 반영됩니다.
+-->
+<style>
+/* ---------- Design tokens ---------- */
+:root{
+  --bg:#07070c;
+  --bg-soft:#0b0c13;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.095);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#eef0f7;
+  --muted:#a4a9bd;
+  --muted-2:#7c8195;
+  --violet:#8b5cf6;
+  --indigo:#6366f1;
+  --blue:#60a5fa;
+  --cyan:#22d3ee;
+  --rose:#fb7185;
+  --green:#34d399;
+  --grad:linear-gradient(115deg,#a78bfa 0%,#7c8cf8 42%,#38bdf8 72%,#22d3ee 100%);
+  --grad-soft:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  --radius:20px;
+  --shadow:0 30px 80px -40px rgba(0,0,0,.9);
+  --font: 'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans','Liberation Sans',Roboto,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:16px; line-height:1.65; letter-spacing:-0.011em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(124,92,246,.30), transparent 62%),
+    radial-gradient(760px 480px at 8% 6%, rgba(34,211,238,.14), transparent 60%),
+    radial-gradient(1100px 700px at 50% 108%, rgba(99,102,241,.16), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;letter-spacing:-0.03em;line-height:1.18;font-weight:700}
+p{margin:0}
+::selection{background:rgba(139,92,246,.4);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+section[id],main[id]{scroll-margin-top:88px}
+.section{padding:clamp(64px,8vw,112px) 0;position:relative}
+.grid{display:grid;gap:18px}
+.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0 0 18px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.h2{font-size:clamp(27px,3.6vw,42px)}
+.lead{color:var(--muted);font-size:clamp(15px,1.5vw,17.5px);max-width:62ch;margin-top:16px}
+.section-head{max-width:780px;margin-bottom:clamp(30px,4vw,52px)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 24px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-0.01em;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+  white-space:nowrap;
+}
+.btn .icon{width:17px;height:17px}
+.btn-primary{background:var(--grad);color:#07070c;box-shadow:0 14px 40px -16px rgba(139,92,246,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 50px -16px rgba(99,102,241,.95)}
+.btn-ghost{background:rgba(255,255,255,.045);border-color:var(--line-strong);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.085);transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(7,7,12,.72);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.site-header.scrolled{border-bottom-color:var(--line);background:rgba(7,7,12,.9)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(160deg,rgba(167,139,250,.22),rgba(34,211,238,.12));border:1px solid rgba(167,139,250,.35);display:grid;place-items:center}
+.brand-mark svg{width:18px;height:18px;stroke:url(#brandGrad);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-weight:700;font-size:16.5px;letter-spacing:-.02em}
+.brand-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav-links a{font-size:14.5px;color:var(--muted);padding:9px 13px;border-radius:9px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:8px}
+.lang-toggle{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  background:transparent;border:1px solid var(--line-strong);color:var(--muted);
+  padding:8px 12px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.lang-toggle:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line-strong);border-radius:10px;width:40px;height:40px;place-items:center;cursor:pointer}
+.mobile-panel{display:none;border-bottom:1px solid var(--line);background:rgba(8,8,14,.98);padding:10px 24px 22px}
+.mobile-panel.open{display:block}
+.mobile-panel a:not(.btn){display:block;padding:12px 4px;font-size:16px;color:var(--text);border-bottom:1px solid rgba(255,255,255,.06)}
+.mobile-panel .btn{width:100%;margin-top:16px;display:inline-flex;justify-content:center}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(52px,7vw,92px) 0 clamp(50px,6vw,80px);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(30px,4vw,56px);align-items:center}
+.hero-grid > *{min-width:0}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 9px;border-radius:999px;
+  border:1px solid rgba(167,139,250,.32);background:rgba(167,139,250,.09);font-size:12.5px;color:#dcd8ff;margin-bottom:24px;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+.badge b{font-weight:650;letter-spacing:.02em}
+.hero h1{font-size:clamp(32px,4.7vw,55px);line-height:1.16;letter-spacing:-0.04em}
+.hero h1 span{display:block}
+.hero .lead{font-size:clamp(15px,1.6vw,18px);margin-top:22px;max-width:54ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-meta li{list-style:none;display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--muted);white-space:nowrap}
+.hero-meta li b{font-size:17px;color:var(--text);font-weight:700;letter-spacing:-.02em}
+
+/* ---------- Studio mockup ---------- */
+.mock-wrap{position:relative;padding-top:58px}
+.mock-wrap::before{content:"";position:absolute;inset:-12% 0 -8% 0;background:radial-gradient(closest-side,rgba(124,92,246,.28),transparent 72%);filter:blur(18px);z-index:0}
+.mock{position:relative;z-index:1;border-radius:18px;border:1px solid var(--line-strong);background:#0a0a12;box-shadow:0 50px 120px -50px rgba(76,29,149,.9),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);min-width:0}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a48;display:block}
+.mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+.mock-title{margin-left:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+.mock-body{display:grid;grid-template-columns:126px 1fr;min-height:352px}
+.mock-side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.014)}
+.mock-side .s-item{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted-2);padding:7px 8px;border-radius:7px}
+.mock-side .s-item .icon{width:13px;height:13px}
+.mock-side .s-item.on{background:rgba(139,92,246,.16);color:#e5e1ff}
+.mock-main{padding:15px 16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mock-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mock-head h4{font-size:12.5px;letter-spacing:-.01em;font-weight:650}
+.pill{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.1);color:#8ef0c8;white-space:nowrap}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:grid;grid-template-columns:18px 1fr auto;gap:9px;align-items:start;font-size:11.5px}
+.step > div{min-width:0}
+.step .tick{width:16px;height:16px;border-radius:50%;border:1px solid rgba(52,211,153,.5);color:#6ee7b7;display:grid;place-items:center;font-size:8px;margin-top:1px;background:rgba(52,211,153,.12)}
+.step.running .tick{border-color:rgba(139,92,246,.6);color:#c4b5fd;background:rgba(139,92,246,.14)}
+.step.wait .tick{border-color:var(--line-strong);color:var(--muted-2);background:transparent}
+.step b{font-weight:600;color:#e7e9f5;display:block}
+.step small{color:var(--muted-2);font-size:10px}
+.step .st{font-family:var(--mono);font-size:9px;color:var(--muted-2);padding-top:2px;white-space:nowrap}
+.step.running .st{color:#c4b5fd}
+.bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px;grid-column:2 / span 2}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--grad);width:0}
+.bar > i.done{width:100%;background:linear-gradient(90deg,#34d399,#22d3ee)}
+.bar > i.run{width:82%;position:relative}
+.bar > i.run::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 1.8s linear infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:2px}
+.thumb{aspect-ratio:9/13;border-radius:7px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09)}
+.thumb span{position:absolute;left:5px;bottom:4px;font-family:var(--mono);font-size:8px;color:rgba(255,255,255,.82);background:rgba(0,0,0,.45);padding:1px 4px;border-radius:4px}
+.t1{background:linear-gradient(150deg,#3b2a6b,#7c5cff 55%,#22d3ee)}
+.t2{background:linear-gradient(150deg,#0f3b4d,#1f8fa8 50%,#a7f3d0)}
+.t3{background:linear-gradient(150deg,#4a1d3f,#c2417a 55%,#fbbf24)}
+.t4{background:linear-gradient(150deg,#1e2a55,#4f6ef7 55%,#a78bfa)}
+.mock-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted-2);font-family:var(--mono)}
+.mock-foot .chips{display:flex;gap:4px}
+.mock-foot .chips i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.09);display:block}
+.float-card{
+  position:absolute;z-index:2;border-radius:13px;border:1px solid var(--line-strong);
+  background:rgba(14,14,23,.94);backdrop-filter:blur(10px);padding:10px 13px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:9px;font-size:11.5px;
+}
+.float-card .icon{width:15px;height:15px}
+.float-a{right:10px;top:0;color:#c7d2fe}
+.float-b{left:-14px;bottom:-18px;color:#a7f3d0}
+.float-card small{display:block;font-size:9px;color:var(--muted-2);font-family:var(--mono);letter-spacing:.06em}
+.float-card b{font-weight:650;font-size:12px}
+
+/* ---------- Strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.014)}
+.strip-inner{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;padding:20px 0;font-size:13px;color:var(--muted)}
+.strip-inner .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+.strip-inner .sep{width:1px;height:14px;background:var(--line)}
+.strip-inner b{color:#dfe3f2;font-weight:600}
+
+/* ---------- Cards ---------- */
+.card{
+  position:relative;border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--grad-soft);padding:clamp(20px,2.4vw,28px);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  overflow:hidden;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.card .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted-2)}
+.icon-box{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(167,139,250,.28);background:linear-gradient(150deg,rgba(167,139,250,.2),rgba(34,211,238,.08));color:#c4b5fd;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:9px;letter-spacing:-.02em}
+.card p{color:var(--muted);font-size:14.2px}
+
+/* problem */
+.prob-grid{grid-template-columns:repeat(3,1fr)}
+.prob .card{border-color:rgba(251,113,133,.16);background:linear-gradient(180deg,rgba(251,113,133,.06),rgba(255,255,255,.015))}
+.prob .icon-box{border-color:rgba(251,113,133,.28);background:linear-gradient(150deg,rgba(251,113,133,.18),rgba(251,113,133,.04));color:#fda4af}
+.prob .card h3{font-size:17px}
+.solve{
+  margin-top:18px;border-radius:var(--radius);border:1px solid rgba(34,211,238,.22);
+  background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(124,92,246,.11) 55%,rgba(255,255,255,.02));
+  padding:clamp(20px,3vw,32px);
+}
+.solve-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}
+.solve-top h3{font-size:clamp(19px,2.3vw,24px)}
+.solve-top p{color:var(--muted);font-size:13.5px;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flow-step{position:relative;border:1px solid var(--line);border-radius:13px;background:rgba(7,7,12,.5);padding:15px 14px}
+.flow-step .n{font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:.12em}
+.flow-step b{display:block;font-size:14px;margin:6px 0 4px}
+.flow-step small{color:var(--muted-2);font-size:11.8px;line-height:1.5;display:block}
+.flow-step:not(:last-child)::after{
+  content:"";position:absolute;right:-9px;top:50%;width:8px;height:1px;background:linear-gradient(90deg,rgba(34,211,238,.7),transparent);
+}
+
+/* features */
+.feat-grid{grid-template-columns:repeat(2,1fr)}
+.feat{display:flex;flex-direction:column}
+.feat .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.tag{font-size:11.5px;color:#cdd3e6;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:4px 9px;border-radius:999px}
+.feat .card-line{margin-top:12px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+.feat h3{font-size:19px}
+.feat .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin-bottom:10px;display:block}
+
+/* tech */
+.arch{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.stages{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-2);padding:8px}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 14px;position:relative}
+.stage:not(:last-child){border-bottom:1px solid var(--line)}
+.stage .n{font-family:var(--mono);font-size:11px;color:var(--muted-2);border:1px solid var(--line);border-radius:9px;width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.03);letter-spacing:.04em}
+.stage h4{font-size:15.5px;margin-bottom:5px}
+.stage p{font-size:13.4px;color:var(--muted)}
+.stage .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.stage .pills span{font-family:var(--mono);font-size:10px;color:#b9c0d6;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.24);padding:3px 7px;border-radius:6px}
+.principles{display:flex;flex-direction:column;gap:14px}
+.principles .card{padding:20px 22px}
+.principles .card h3{font-size:15.5px;display:flex;align-items:center;gap:8px}
+.principles .card h3 .icon{width:16px;height:16px;color:var(--cyan);flex-shrink:0}
+.principles .card p{font-size:13.2px;margin-top:7px}
+.roles{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel-2)}
+.roles .r-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.roles .r-head b{font-size:14.5px}
+.roles .r-head small{font-size:11.5px;color:var(--muted-2)}
+.role{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.055);font-size:13.2px}
+.role:last-child{border-bottom:0}
+.role .v{display:flex;align-items:center;gap:8px;font-weight:600;color:#e7e9f5;font-size:13px}
+.role .v i{width:7px;height:7px;border-radius:2px;display:block;flex-shrink:0}
+.role .r{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px 16px;background:var(--panel-2)}
+.stat b{display:block;font-size:clamp(19px,2.4vw,26px);letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat small{display:block;color:var(--muted-2);font-size:11.5px;margin-top:5px}
+
+/* use cases */
+.uc-grid{grid-template-columns:repeat(3,1fr)}
+.uc .icon-box{background:linear-gradient(150deg,rgba(96,165,250,.2),rgba(34,211,238,.06));border-color:rgba(96,165,250,.3);color:#93c5fd}
+.uc h3{font-size:17px}
+.uc .who{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px;display:block}
+.uc ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.uc li{display:flex;gap:9px;font-size:13.2px;color:var(--muted);line-height:1.55}
+.uc li .icon{width:15px;height:15px;color:var(--cyan);flex-shrink:0;margin-top:3px}
+
+/* team */
+.team{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,3.4vw,46px);align-items:start}
+.team h2{font-size:clamp(26px,3.3vw,38px)}
+.team p{color:var(--muted);font-size:15.2px;margin-top:18px}
+.team .values{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.team .values span{font-size:12.5px;color:#dfe3f2;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px}
+.facts{border:1px solid var(--line);border-radius:var(--radius);background:var(--grad-soft);padding:8px 22px;margin:0}
+.facts .biz{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.facts .row{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.4px}
+.facts .row:last-child{border-bottom:0}
+.facts dt{color:var(--muted-2);font-size:12.3px}
+.facts dd{margin:0;color:#e8eaf4}
+
+/* demo */
+.demo-wrap{
+  border-radius:26px;border:1px solid rgba(167,139,250,.26);overflow:hidden;position:relative;
+  background:linear-gradient(150deg,rgba(124,92,246,.16),rgba(34,211,238,.07) 55%,rgba(255,255,255,.02));
+  padding:clamp(24px,4vw,48px);
+}
+.demo-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(24px,4vw,52px);align-items:start;position:relative;z-index:1}
+.demo h2{font-size:clamp(26px,3.4vw,38px)}
+.demo p{color:#c9cee0;font-size:14.6px;margin-top:14px;max-width:44ch}
+.contact-list{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.contact-list li{display:flex;gap:11px;align-items:flex-start;font-size:14px;color:#dfe3f2}
+.contact-list .icon{width:17px;height:17px;color:#a5b4fc;margin-top:3px;flex-shrink:0}
+.contact-list small{display:block;color:var(--muted-2);font-size:11.5px;margin-top:2px}
+.demo-note{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:var(--muted-2);max-width:40ch;line-height:1.6}
+.copy-btn{background:transparent;border:1px solid var(--line-strong);color:var(--muted);border-radius:7px;padding:2px 8px;font-size:11px;cursor:pointer;margin-left:8px;transition:.2s}
+.copy-btn:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+form{display:grid;gap:12px;border:1px solid var(--line);border-radius:18px;background:rgba(8,8,14,.55);padding:clamp(18px,2.6vw,26px);backdrop-filter:blur(6px)}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;color:var(--muted-2);letter-spacing:.02em}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;color:var(--text);font-family:inherit;font-size:14px;transition:border-color .2s,background .2s;
+}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(167,139,250,.6);background:rgba(255,255,255,.07)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a4a9bd' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.field select option{background:#12131c;color:#eef0f7}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .btn{width:100%;margin-top:4px}
+.form-note{font-size:11.5px;color:var(--muted-2);line-height:1.55;margin:0}
+.form-status{font-size:12.5px;color:#8ef0c8;min-height:0;display:none}
+.form-status.show{display:block}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:46px 0 34px;background:rgba(255,255,255,.012)}
+.footer-top{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:30px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.footer p{color:var(--muted-2);font-size:12.8px;max-width:40ch;margin-top:12px}
+.footer h4{font-size:11px;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px;font-weight:500}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer ul a{font-size:13px;color:var(--muted)}
+.footer ul a:hover{color:var(--text)}
+.footer-legal{padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline}
+.footer-legal p{margin:0;font-size:11.8px;color:var(--muted-2);line-height:1.7}
+.footer-legal .biz{font-family:var(--mono);font-size:10.8px;letter-spacing:.02em;color:#6c7186}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .mock-wrap{max-width:560px}
+  .arch,.team,.demo-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .float-a{right:0}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .nav-actions{margin-left:auto}
+  .prob-grid,.uc-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .flow-step:not(:last-child)::after{display:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .container{padding:0 18px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .hero{padding-top:36px}
+  .hero h1{font-size:clamp(28px,8.4vw,38px)}
+  .hero-meta{gap:8px 16px}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{display:none}
+  .float-card{display:none}
+  .mock-wrap{padding-top:0}
+  .story{grid-template-columns:repeat(4,1fr);gap:5px}
+  .form-row{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;gap:4px}
+  .role .v{font-size:12.5px}
+  .facts{padding:4px 16px}
+  .facts .row{grid-template-columns:88px 1fr;gap:10px}
+  .footer-top{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .strip-inner{gap:10px 16px;font-size:12px}
+  .stage{grid-template-columns:32px 1fr;gap:10px;padding:15px 10px}
+  .stage .n{width:28px;height:28px;font-size:10px}
+  .nav-actions .btn-sm{display:none}
+  .solve-top{margin-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 16l4.5-4 4 3.2L17 11l3 3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8.5L2 8.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.2 9 3.6 3.6 0 0 1 17 18z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 10V6a2 2 0 0 1 2-2h4M20 14v4a2 2 0 0 1-2 2h-4M10 4h4M10 20h4M4 14v-4M20 10v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="바어브랩 홈">
+      <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 7l7 11 7-11"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">바어브랩</span>
+        <span class="brand-sub">VAEVELAB AI</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#problem" data-en="Problem">문제</a>
+      <a href="#features" data-en="Features">기능</a>
+      <a href="#tech" data-en="Technology">기술</a>
+      <a href="#usecases" data-en="Use Cases">활용</a>
+      <a href="#team" data-en="Team">팀</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langBtn" type="button" aria-label="언어 전환 / Switch language">EN</button>
+      <a href="#demo" class="btn btn-primary btn-sm" data-en="Request a demo">무료 체험 신청</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobilePanel">
+        <svg class="icon" id="menuIcon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#problem" data-en="Problem">문제</a>
+    <a href="#features" data-en="Features">기능</a>
+    <a href="#tech" data-en="Technology">기술</a>
+    <a href="#usecases" data-en="Use Cases">활용 사례</a>
+    <a href="#team" data-en="Team">팀 소개</a>
+    <a href="#demo" class="btn btn-primary" data-en="Request a demo">무료 체험 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">
+          <span class="dot"></span>
+          <b>EARLY ACCESS</b> · <span data-en="Seoul">서울</span> · <span data-en="AI video automation lab">미디어 × 생성형 AI</span>
+        </span>
+        <h1>
+          <span data-en="Turn one line of an idea into">아이디어 한 줄로 완성되는</span>
+          <span class="grad" data-en="a shopping and YouTube short-form pipeline">쇼핑·유튜브 숏폼 자동화 파이프라인</span>
+        </h1>
+        <p class="lead" data-en="VaeveLab AI handles the script, scene visuals, AI voice, synced captions and multi-channel scheduling. The three to four hours a creator spends on one video become a three-minute one-click pipeline.">
+          바어브랩 AI(VaeveLab AI)는 대본, 장면 이미지, AI 음성, 싱크 자막, 멀티채널 예약 배포까지 한 번에 처리합니다. 영상 한 편에 쓰던 3~4시간을 3분 원클릭 파이프라인으로 줄입니다.
+        </p>
+        <div class="hero-cta">
+          <a href="#demo" class="btn btn-primary">
+            <span data-en="Start free">무료 체험 신청</span>
+            <svg class="icon"><use href="#i-arrow"/></svg>
+          </a>
+          <a href="#features" class="btn btn-ghost">
+            <svg class="icon"><use href="#i-play"/></svg>
+            <span data-en="See the pipeline">파이프라인 살펴보기</span>
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li><b>3s</b> <span data-en="hook script">3초 후킹 대본</span></li>
+          <li><b>3min</b> <span data-en="per video render">1편 렌더 목표</span></li>
+          <li><b>4</b> <span data-en="channels, one click">채널 동시 배포</span></li>
+          <li><b>0→N</b> <span data-en="GPU workers">GPU 오토스케일</span></li>
+        </ul>
+      </div>
+
+      <!-- dashboard mockup -->
+      <div class="mock-wrap">
+        <div class="mock" role="img" aria-label="VaeveLab Studio 대시보드 목업: 대본 생성부터 렌더링, 배포까지의 진행 화면">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="mock-title">VaeveLab Studio — project: wireless-earbuds-review • 9:16</span></div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <div class="s-item on"><svg class="icon"><use href="#i-grid"/></svg><span data-en="Dashboard">대시보드</span></div>
+              <div class="s-item"><svg class="icon"><use href="#i-layers"/></svg><span data-en="Projects">프로젝트</span></div>
+              <div class="s-item"><svg class="icon"><use href="#i-image"/></svg><span data-en="Storyboard">스토리보드</span></div>
+              <div class="s-item"><svg class="icon"><use href="#i-wave"/></svg><span data-en="Voice">보이스</span></div>
+              <div class="s-item"><svg class="icon"><use href="#i-cpu"/></svg><span data-en="Render queue">렌더 큐</span></div>
+              <div class="s-item"><svg class="icon"><use href="#i-send"/></svg><span data-en="Publish">배포</span></div>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-head">
+                <h4 data-en="Pipeline running · 1080x1920">파이프라인 실행 중 · 1080×1920</h4>
+                <span class="pill" data-en="LIVE">LIVE</span>
+              </div>
+              <div class="steps">
+                <div class="step">
+                  <span class="tick">✓</span>
+                  <div><b data-en="Hook script + captions">3초 후킹 대본 · 카피</b><small data-en="3 variations · tone: friendly expert">3안 생성 · 톤: 친근한 전문가</small></div>
+                  <span class="st">0:12</span>
+                </div>
+                <div class="step">
+                  <span class="tick">✓</span>
+                  <div><b data-en="Scene visuals">장면별 비주얼 생성</b><small data-en="6 of 6 scenes · 1080x1920">6 / 6 장면 · 1080×1920</small></div>
+                  <span class="st">0:48</span>
+                </div>
+                <div class="step">
+                  <span class="tick">✓</span>
+                  <div><b data-en="TTS + caption sync">TTS 음성 · 자막 싱크</b><small data-en="Korean female · 1.05x · word-level timing">한국어 여성 · 1.05x · 단어 단위 타임코드</small></div>
+                  <span class="st">1:31</span>
+                </div>
+                <div class="step running">
+                  <span class="tick">●</span>
+                  <div><b data-en="Rendering">렌더링</b><small data-en="GPU worker · FFmpeg NVENC">GPU 워커 · FFmpeg NVENC</small></div>
+                  <span class="st">82%</span>
+                  <span class="bar"><i class="run"></i></span>
+                </div>
+                <div class="step wait">
+                  <span class="tick">○</span>
+                  <div><b data-en="Scheduled publish">예약 배포</b><small data-en="YouTube Shorts · Reels · TikTok">유튜브 쇼츠 · 릴스 · 틱톡</small></div>
+                  <span class="st" data-en="queued">대기</span>
+                </div>
+              </div>
+              <div class="story">
+                <div class="thumb t1"><span>0.0s</span></div>
+                <div class="thumb t2"><span>1.2s</span></div>
+                <div class="thumb t3"><span>2.4s</span></div>
+                <div class="thumb t4"><span>3.6s</span></div>
+              </div>
+              <div class="mock-foot">
+                <span data-en="6 scenes · 1 render job">장면 6 · 렌더 작업 1</span>
+                <span style="display:flex;align-items:center;gap:8px">
+                  <span data-en="GPU scaled to 0">GPU 0 · 대기</span>
+                  <span class="chips"><i></i><i></i><i></i><i></i></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-a">
+          <svg class="icon"><use href="#i-clock"/></svg>
+          <div><small>TIME SAVED</small><b data-en="-3h 20m per video">1편당 -3시간 20분</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STRIP ================= -->
+  <div class="strip">
+    <div class="container strip-inner">
+      <span class="k" data-en="BUILT FOR">FOR</span>
+      <b data-en="YouTube creators">유튜브 크리에이터</b>
+      <span class="sep"></span>
+      <b data-en="Smart Store sellers">스마트스토어 셀러</b>
+      <span class="sep"></span>
+      <b data-en="Local business owners">소상공인</b>
+      <span class="sep"></span>
+      <span data-en="Operated by VaeveLab, a media content and IT business in Seoul">서울 · 미디어콘텐츠창작업 사업자 바어브랩이 직접 만들고 운영합니다</span>
+    </div>
+  </div>
+
+  <!-- ================= PROBLEM / SOLUTION ================= -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">THE PROBLEM</span>
+        <h2 class="h2" data-en="A good video still costs three to four hours of editing every day">좋은 영상은 매일 3~4시간의 편집 노동을 요구합니다</h2>
+        <p class="lead" data-en="The tools got better. The hands did not multiply. One short video still moves through seven or eight tabs before it goes live.">도구는 늘었지만 손은 늘지 않았습니다. 숏폼 한 편을 올리기까지 대본, 소스, 컷, 자막, 썸네일을 오가며 7~8개의 창을 열게 됩니다.</p>
+      </div>
+
+      <div class="grid prob-grid prob">
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div>
+          <h3 data-en="Work that repeats every single day">매일 반복되는 손작업</h3>
+          <p data-en="Writing, sourcing, cutting, captioning, thumbnails. Individually small, together a full afternoon.">대본 쓰기, 소스 찾기, 컷 편집, 자막, 썸네일. 하나하나는 작지만 합치면 하루 반나절이 사라집니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-layers"/></svg></div>
+          <h3 data-en="Uploads must be daily, ideas are not">매일 올려야 하는데, 소재가 마릅니다</h3>
+          <p data-en="Feeds reward consistency. When shooting time disappears, the channel goes quiet.">피드는 꾸준함을 봅니다. 촬영할 시간이 없어지면 채널은 조용해지고, 다시 올리기까지의 공백이 더 커집니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-grid"/></svg></div>
+          <h3 data-en="Same video, three different edits">플랫폼마다 다시 편집</h3>
+          <p data-en="Shorts, Reels and TikTok differ in ratio, length and safe zone, so one video is rebuilt three times.">쇼츠·릴스·틱톡은 비율도 길이도 세이프존도 다릅니다. 한 편을 세 번 다시 만드는 일이 매주 반복됩니다.</p>
+        </article>
+      </div>
+
+      <div class="solve reveal">
+        <div class="solve-top">
+          <div>
+            <span class="eyebrow" style="margin-bottom:10px">THE SOLUTION</span>
+            <h3 data-en="One input, one pipeline: script to publish">한 번의 입력, 하나의 파이프라인</h3>
+            <p data-en="Hand it a product link or a single keyword. The rest runs as queued jobs you can watch, pause and edit.">상품 링크나 키워드 한 줄을 넣으면, 나머지는 눈으로 확인하고 고칠 수 있는 작업 큐로 흘러갑니다.</p>
+          </div>
+          <a href="#features" class="btn btn-ghost btn-sm"><span data-en="How it works">작동 방식 보기</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><span class="n">01</span><b data-en="Script &amp; copy">대본 · 카피</b><small data-en="Hook in 3 seconds, body, CTA, hashtags">3초 훅, 본문 구성, CTA, 해시태그</small></div>
+          <div class="flow-step"><span class="n">02</span><b data-en="Scene visuals">장면 비주얼</b><small data-en="One generated visual per scene, brand tone locked">장면마다 생성 이미지·클립, 브랜드 톤 고정</small></div>
+          <div class="flow-step"><span class="n">03</span><b data-en="Voice &amp; captions">보이스 · 자막</b><small data-en="TTS narration with word-level sync">TTS 내레이션과 단어 단위 자막 싱크</small></div>
+          <div class="flow-step"><span class="n">04</span><b data-en="Publish &amp; commerce">배포 · 커머스</b><small data-en="Scheduled multi-channel upload with product links">멀티채널 예약 업로드와 상품 링크</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">CORE FEATURES</span>
+        <h2 class="h2" data-en="Four engines behind one publish button">하나의 배포 버튼 뒤에 있는 네 개의 엔진</h2>
+        <p class="lead" data-en="Each stage is a real working tool on its own. Chained together, they remove the part of video making that nobody enjoys.">각 단계는 따로 써도 쓸모 있는 도구입니다. 이어 붙이면, 영상 만들기에서 가장 지루한 부분이 사라집니다.</p>
+      </div>
+
+      <div class="grid feat-grid">
+        <article class="card feat reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-spark"/></svg></div>
+          <span class="kicker">Script Engine</span>
+          <h3 data-en="3-second hook scripts and AI copywriting">3초 후킹 대본 &amp; AI 카피라이팅 엔진</h3>
+          <p data-en="Give it a product URL or a keyword. It returns three different hooks for the first three seconds, a body structure, a call to action and hashtags. Copy templates tuned to your channel tone accumulate over time.">상품 URL이나 키워드 한 줄을 넣으면 첫 3초를 잡는 훅 3안, 본문 구조, CTA, 해시태그까지 한 번에 나옵니다. 채널 톤에 맞춘 카피 템플릿은 쓸수록 쌓입니다.</p>
+          <div class="card-line"></div>
+          <div class="tags">
+            <span class="tag" data-en="3 hook variants">후킹 3안 A/B</span>
+            <span class="tag" data-en="Review summary">리뷰 요약</span>
+            <span class="tag" data-en="Brand tone preset">브랜드 톤 프리셋</span>
+          </div>
+        </article>
+
+        <article class="card feat reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-image"/></svg></div>
+          <span class="kicker">Visual Engine</span>
+          <h3 data-en="AI visuals for every scene">장면별 AI 고화질 비주얼 생성</h3>
+          <p data-en="The script is split into scenes, and each scene gets its own image or clip. Reference images lock the brand colours and texture so the result does not drift between uploads.">대본을 장면 단위로 쪼개 장면마다 다른 이미지·클립을 만듭니다. 레퍼런스 이미지로 브랜드 색과 질감을 고정해, 업로드마다 톤이 흔들리지 않습니다.</p>
+          <div class="card-line"></div>
+          <div class="tags">
+            <span class="tag" data-en="Auto scene split">장면 자동 분해</span>
+            <span class="tag" data-en="9:16 / 1:1 / 16:9">9:16 · 1:1 · 16:9</span>
+            <span class="tag" data-en="Brand tone lock">레퍼런스 톤 고정</span>
+          </div>
+        </article>
+
+        <article class="card feat reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-wave"/></svg></div>
+          <span class="kicker">Voice Engine</span>
+          <h3 data-en="Automatic TTS and synced captions">자동 TTS &amp; 싱크 자막 렌더링</h3>
+          <p data-en="Word and sentence level timecodes keep narration and captions exactly together. Keyword emphasis, line breaking and safe-zone layouts are applied automatically for each platform.">문장·단어 단위 타임코드로 음성과 자막을 정확히 맞춥니다. 강조 키워드, 줄바꿈, 플랫폼 세이프존을 피하는 레이아웃까지 자동으로 적용됩니다.</p>
+          <div class="card-line"></div>
+          <div class="tags">
+            <span class="tag" data-en="Multi-language voices">다국어 보이스</span>
+            <span class="tag" data-en="Word-level sync">단어 단위 싱크</span>
+            <span class="tag" data-en="Auto emphasis">강조 키워드 자동</span>
+          </div>
+        </article>
+
+        <article class="card feat reveal">
+          <div class="icon-box"><svg class="icon"><use href="#i-send"/></svg></div>
+          <span class="kicker">Publish Engine</span>
+          <h3 data-en="One-click scheduled publishing and shopping links">멀티채널 원클릭 예약 배포 &amp; 쇼핑 링크</h3>
+          <p data-en="One approval publishes to YouTube Shorts, Instagram Reels and TikTok on schedule, resized per channel, with commerce links attached to the description and profile.">한 번의 승인으로 유튜브 쇼츠·인스타 릴스·틱톡에 채널별 비율로 예약 발행하고, 설명란과 프로필에 쇼핑 커머스 링크를 붙입니다.</p>
+          <div class="card-line"></div>
+          <div class="tags">
+            <span class="tag" data-en="Per-channel resize">채널별 리사이즈</span>
+            <span class="tag" data-en="Scheduled publish">예약 발행</span>
+            <span class="tag" data-en="Commerce links">커머스 링크 연계</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TECHNOLOGY ================= -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">TECHNOLOGY · CLOUD ARCHITECTURE</span>
+        <h2 class="h2" data-en="One request flows all the way to the GPU render farm">하나의 요청이 GPU 렌더팜까지 흐르는 구조</h2>
+        <p class="lead" data-en="VaeveLab AI breaks a video into separate jobs and pushes them through a queue. GPUs attach only while a render is running, and models are not locked to a single vendor.">VaeveLab AI는 영상 제작을 각각의 작업 단위로 쪼개 큐로 흘려보냅니다. GPU는 렌더가 필요한 순간에만 붙고, 모델은 특정 벤더에 묶이지 않습니다.</p>
+      </div>
+
+      <div class="arch">
+        <div class="stages reveal">
+          <div class="stage">
+            <span class="n">01</span>
+            <div>
+              <h4 data-en="Orchestration">오케스트레이션</h4>
+              <p data-en="An API gateway and queue-based orchestrator split a request into jobs, stream progress to the browser, retry failed steps and resume from the last good scene.">API 게이트웨이와 큐 기반 오케스트레이터가 요청을 작업 단위로 분해하고, 진행률을 브라우저로 스트리밍합니다. 실패한 단계만 재시도하고 마지막 정상 장면부터 이어붙입니다.</p>
+              <div class="pills"><span>Next.js</span><span>FastAPI</span><span>Redis / SQS</span><span>WebSocket</span></div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="n">02</span>
+            <div>
+              <h4 data-en="Generation layer">생성 레이어</h4>
+              <p data-en="A vendor-neutral adapter routes each request to the best model for quality, cost and latency: LLMs for scripts and copy, image and video models for scenes.">벤더 중립 어댑터가 품질·비용·지연을 기준으로 요청을 알맞은 모델로 라우팅합니다. 대본은 LLM, 장면은 이미지·영상 생성 모델이 담당합니다.</p>
+              <div class="pills"><span>OpenAI</span><span>Gemini</span><span>Bedrock</span><span>FLUX / SDXL</span><span>Veo / Runway</span></div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="n">03</span>
+            <div>
+              <h4 data-en="Voice and caption sync">보이스 · 자막 동기화</h4>
+              <p data-en="TTS synthesis with word-level alignment, then a caption rule engine that handles fonts, line breaks, emphasis and platform safe zones.">TTS 합성 후 단어 단위 정렬을 수행하고, 폰트·줄바꿈·강조·플랫폼 세이프존을 처리하는 자막 규칙 엔진을 거칩니다.</p>
+              <div class="pills"><span>Azure AI Speech</span><span>ElevenLabs</span><span>Whisper</span><span>ASS / SRT</span></div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="n">04</span>
+            <div>
+              <h4 data-en="Render and publish">렌더 · 배포</h4>
+              <p data-en="FFmpeg on GPU workers, autoscaled from zero in Kubernetes. Finished files land in object storage, go out through a CDN and are published through channel APIs.">FFmpeg GPU 워커를 쿠버네티스에서 0→N으로 오토스케일합니다. 완성본은 오브젝트 스토리지와 CDN을 거쳐 채널 API로 배포됩니다.</p>
+              <div class="pills"><span>FFmpeg NVENC</span><span>Kubernetes</span><span>S3 / Blob / GCS</span><span>CDN</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="principles reveal">
+          <div class="card">
+            <h3><svg class="icon"><use href="#i-cpu"/></svg><span data-en="GPUs by the second">GPU는 초 단위로</span></h3>
+            <p data-en="An empty render queue means zero workers. Batch scheduling and preemptible instances keep the GPU cost of one video under control at design time, not after the bill.">렌더 큐가 비면 워커는 0대입니다. 배치 스케줄링과 선점형 인스턴스로 1편당 GPU 비용을 청구서가 아니라 설계 단계에서 통제합니다.</p>
+          </div>
+          <div class="card">
+            <h3><svg class="icon"><use href="#i-layers"/></svg><span data-en="Swappable models">모델은 교체 가능하게</span></h3>
+            <p data-en="LLMs, image, video and voice models sit behind adapters. When a better model ships, the pipeline stays and the model is replaced.">LLM, 이미지, 영상, 음성 모델을 어댑터 뒤에 두었습니다. 더 좋은 모델이 나오면 파이프라인은 그대로 두고 모델만 갈아끼웁니다.</p>
+          </div>
+          <div class="card">
+            <h3><svg class="icon"><use href="#i-cloud"/></svg><span data-en="Multi-cloud by role">멀티 클라우드 확장</span></h3>
+            <p data-en="Today the MVP runs on a single cloud. As traffic and unit cost change, Azure, AWS, Google Cloud and NVIDIA resources are split by role instead of by habit.">현재 MVP는 단일 클라우드에서 운영합니다. 트래픽과 단가가 바뀌면 Azure·AWS·Google Cloud·NVIDIA 자원을 역할 기준으로 나눠 확장합니다.</p>
+          </div>
+          <div class="card">
+            <h3><svg class="icon"><use href="#i-shield"/></svg><span data-en="Cost and quota guardrails">비용·한도 가드레일</span></h3>
+            <p data-en="Every job is logged per customer, and each account carries a GPU-minute and token quota, so a single heavy user cannot quietly consume a month of credits in a night.">모든 작업은 고객 단위로 기록되고, 계정마다 GPU 분·토큰 한도를 두어 한 사용자가 하룻밤에 한 달치 크레딧을 쓰는 일을 막습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="roles reveal">
+        <div class="r-head">
+          <b data-en="Planned split of roles by cloud">클라우드별 역할 분담 설계</b>
+          <small data-en="Expansion plan, applied as volume grows">확장 단계에서 적용하는 계획</small>
+        </div>
+        <div class="role"><span class="v"><i style="background:#60a5fa"></i>Azure</span><span class="r" data-en="Azure OpenAI for scripts and copy, AI Speech for multi-language TTS, AKS for services, Blob and CDN for assets">Azure OpenAI(대본·카피), AI Speech(다국어 TTS), AKS(서비스 운영), Blob + CDN(에셋 배포)</span></div>
+        <div class="role"><span class="v"><i style="background:#fbbf24"></i>AWS</span><span class="r" data-en="Bedrock as the model fallback, G6 and L4 GPU instances for render workers, S3 and CloudFront, SQS and Batch for queues">Bedrock(모델 폴백), G6·L4 GPU 렌더 워커, S3 + CloudFront, SQS·Batch(작업 큐)</span></div>
+        <div class="role"><span class="v"><i style="background:#34d399"></i>Google Cloud</span><span class="r" data-en="Gemini for long-context script analysis, Imagen and Veo for scenes, GKE for GPU workloads, Cloud Storage and Transcoder API">Gemini(롱컨텍스트 대본 분석), Imagen·Veo(장면 생성), GKE(GPU 워크로드), Cloud Storage·Transcoder API</span></div>
+        <div class="role"><span class="v"><i style="background:#a3e635"></i>NVIDIA</span><span class="r" data-en="TensorRT and Triton inference servers, NeMo for voice models, DGX Cloud for fine-tuning">TensorRT·Triton 추론 서버, NeMo(음성 모델), DGX Cloud(파인튜닝)</span></div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>3 min</b><small data-en="target render time per video">1편 렌더 목표 시간</small></div>
+        <div class="stat"><b>1080×1920</b><small data-en="60fps, 9:16 native">60fps · 9:16 네이티브</small></div>
+        <div class="stat"><b>0 → N</b><small data-en="GPU workers, autoscaled">GPU 워커 오토스케일</small></div>
+        <div class="stat"><b>4 vendors</b><small data-en="model-agnostic pipeline">벤더 중립 모델 라우팅</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= USE CASES ================= -->
+  <section class="section" id="usecases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">USE CASES</span>
+        <h2 class="h2" data-en="Who this pipeline is for">이 파이프라인이 필요한 사람들</h2>
+        <p class="lead" data-en="Same engine, three different daily routines. The output changes; the saved hours do not.">같은 엔진, 세 가지 다른 하루. 결과물은 달라도 사라지는 시간은 같습니다.</p>
+      </div>
+
+      <div class="grid uc-grid">
+        <article class="card uc reveal">
+          <span class="who">YouTube Creator</span>
+          <div class="icon-box"><svg class="icon"><use href="#i-play"/></svg></div>
+          <h3 data-en="From one video a week to one a day">주 1편이 매일 1편으로</h3>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Test three hooks on the same topic and keep the winning format">같은 주제로 훅 3안을 돌려 반응 좋은 포맷만 남깁니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Reuse a well-performing script into a new series">반응 좋은 대본을 다음 시리즈로 그대로 재생산합니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Caption styling stays identical across every upload">업로드마다 자막 스타일이 흔들리지 않습니다</span></li>
+          </ul>
+        </article>
+
+        <article class="card uc reveal">
+          <span class="who">Smart Store Seller</span>
+          <div class="icon-box"><svg class="icon"><use href="#i-store"/></svg></div>
+          <h3 data-en="Listing a product becomes a short video">상품 등록이 곧 숏폼이 됩니다</h3>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Detail images and reviews turn into a 15-second shopping short">상세 이미지와 리뷰가 15초 쇼핑 숏폼으로 바뀝니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="The product link is attached to the description automatically">설명란에 상품 링크가 자동으로 붙습니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="New arrivals can publish on the day they arrive">신상품을 등록한 당일에 영상까지 올릴 수 있습니다</span></li>
+          </ul>
+        </article>
+
+        <article class="card uc reveal">
+          <span class="who">Local Business</span>
+          <div class="icon-box"><svg class="icon"><use href="#i-pin"/></svg></div>
+          <h3 data-en="Start with three photos of the shop">사진 3장으로 시작하는 매장 영상</h3>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Menu, interior and staff photos become a Reel">메뉴·매장·직원 사진이 릴스 한 편이 됩니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="Seasonal promotions and booking links are inserted for you">시즌 프로모션과 예약 링크가 함께 들어갑니다</span></li>
+            <li><svg class="icon"><use href="#i-check"/></svg><span data-en="No editing software, no freelancer scheduling">편집 프로그램도, 외주 일정 조율도 필요 없습니다</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="section" id="team">
+    <div class="container team">
+      <div class="reveal">
+        <span class="eyebrow">ABOUT VAEVELAB</span>
+        <h2 data-en="A creator tech lab where media content meets generative AI">미디어 콘텐츠와 생성형 AI를 잇는 크리에이터 테크 랩</h2>
+        <p data-en="VaeveLab started on the production side, planning, making and running content ourselves. Turning the editing work we face every day into tools is the job. We would rather build a pipeline you reopen every morning than a demo that impresses once.">바어브랩은 콘텐츠를 직접 기획하고 만들고 운영하는 현장에서 출발했습니다. 매일 마주치는 편집 노동을 도구로 바꾸는 일이 우리가 하는 일입니다. 한 번 놀라게 하는 데모보다, 매일 아침 다시 열게 되는 파이프라인을 만듭니다.</p>
+        <p data-en="The business is registered as an IT and media content company in Seoul. Development and operations are handled in-house by a small team, and the product is validated on our own channels every week.">사업자 업태는 정보통신업, 종목은 미디어콘텐츠창작업입니다. 개발과 운영은 소규모 팀이 직접 맡고, 제품은 자체 채널에 매주 올리며 검증합니다.</p>
+        <div class="values">
+          <span data-en="Production experience">콘텐츠 제작 실무</span>
+          <span data-en="Generative AI pipeline">생성형 AI 파이프라인</span>
+          <span data-en="Cost sense of a one-person team">1인 크리에이터의 비용 감각</span>
+          <span data-en="Shipping weekly">매주 배포</span>
+        </div>
+      </div>
+
+      <dl class="facts reveal">
+        <div class="row"><dt data-en="Company">상호</dt><dd>바어브랩 <span style="color:var(--muted-2);font-size:12px">(VaeveLab)</span></dd></div>
+        <div class="row"><dt data-en="CEO">대표</dt><dd data-en="Provided on request">문의 시 안내</dd></div>
+        <div class="row"><dt data-en="Reg. no.">사업자등록번호</dt><dd class="biz">문의 시 안내</dd></div>
+        <div class="row"><dt data-en="Founded">개업일</dt><dd>2025. 11. 01</dd></div>
+        <div class="row"><dt data-en="Sector">업태 / 종목</dt><dd data-en="Information and communications / Media content production">정보통신업 / 미디어콘텐츠창작업</dd></div>
+        <div class="row"><dt data-en="Location">소재지</dt><dd data-en="Seoul">서울</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= DEMO ================= -->
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="demo-wrap reveal">
+        <div class="demo-grid">
+          <div class="demo">
+            <span class="eyebrow">DEMO REQUEST</span>
+            <h2 data-en="Make your first video with us">첫 영상은 함께 만들어 드립니다</h2>
+            <p data-en="Tell us your channel and the video you want to make. We will set up your first project with you and reply within one to two business days.">채널과 만들고 싶은 영상을 알려주세요. 첫 프로젝트 세팅을 함께 하고, 영업일 기준 1~2일 안에 답장드립니다.</p>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon"><use href="#i-mail"/></svg>
+                <div>
+                  <span data-en="Email">이메일</span>
+                  <div style="display:flex;align-items:center;gap:8px;margin-top:2px;flex-wrap:wrap">
+                    <a href="#" id="mailLink" style="color:#e8eaf4">hello@vaevelab.com</a>
+                    <button class="copy-btn" id="copyBtn" type="button" data-en="copy">복사</button>
+                  </div>
+                  <small data-en="For partnerships and demo requests">제휴·데모 신청 문의</small>
+                </div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#i-pin"/></svg>
+                <div>
+                  <span data-en="Office">사무실</span>
+                  <div style="margin-top:2px" data-en="Seoul, Republic of Korea">서울</div>
+                  <small data-en="Visits by appointment">방문은 사전 예약</small>
+                </div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <div>
+                  <span data-en="How we handle your data">개인정보 처리</span>
+                  <div style="margin-top:2px" data-en="Request details are used only to reply to your enquiry">신청 내용은 회신 목적으로만 사용합니다</div>
+                  <small data-en="No third-party sharing">제3자 제공 없음</small>
+                </div>
+              </li>
+            </ul>
+            <p class="demo-note" data-en="Programme reviewers, partners and international sellers are welcome to write in English.">페이지 우측 상단의 EN 버튼으로 영문 버전을 볼 수 있습니다. 해외 프로그램 심사 담당자께는 영문 회신도 가능합니다.</p>
+          </div>
+
+          <form id="demoForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name" data-en="Name or brand">이름 / 브랜드</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력하세요" data-en-ph="Your name" required>
+              </div>
+              <div class="field">
+                <label for="f-channel" data-en="Main channel">주력 채널</label>
+                <select id="f-channel" name="channel">
+                  <option data-en="YouTube Shorts">유튜브 쇼츠</option>
+                  <option data-en="Instagram Reels">인스타 릴스</option>
+                  <option data-en="TikTok">틱톡</option>
+                  <option data-en="Smart Store / commerce">스마트스토어 / 커머스</option>
+                  <option data-en="Local business">소상공인 매장</option>
+                  <option data-en="Other">기타</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-email" data-en="Email">이메일</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@yourbrand.com" required>
+            </div>
+            <div class="field">
+              <label for="f-msg" data-en="What do you want to make?">만들고 싶은 영상</label>
+              <textarea id="f-msg" name="message" placeholder="예: 무선 이어폰 리뷰 숏폼을 주 3회 올리고 싶어요. 제품 사진은 있습니다." data-en-ph="e.g. Three earbud review shorts a week. I already have product photos."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <span data-en="Send request">신청서 보내기</span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" data-en="Your mail app is opening. If nothing happens, write to hello@vaevelab.com.">메일 앱이 열립니다. 열리지 않으면 hello@vaevelab.com 으로 보내주세요.</p>
+            <p class="form-note" data-en="The form opens your mail app with the details filled in. Nothing is sent until you press send.">버튼을 누르면 작성한 내용이 담긴 메일 앱이 열립니다. 실제 발송은 메일 앱에서 확인 후 이뤄집니다.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top" aria-label="바어브랩 홈">
+          <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 7l7 11 7-11"/></svg></span>
+          <span class="brand-text"><span class="brand-name">바어브랩</span><span class="brand-sub">VAEVELAB AI</span></span>
+        </a>
+        <p data-en="An AI video and short-form automation platform for creators, sellers and local businesses. Script, visuals, voice, captions and publishing in one pipeline.">크리에이터·셀러·소상공인을 위한 AI 영상·숏폼 자동화 플랫폼. 대본부터 비주얼, 음성, 자막, 배포까지 하나의 파이프라인에서.</p>
+      </div>
+      <div>
+        <h4 data-en="Product">제품</h4>
+        <ul>
+          <li><a href="#features" data-en="Features">기능</a></li>
+          <li><a href="#tech" data-en="Technology">기술 구조</a></li>
+          <li><a href="#usecases" data-en="Use cases">활용 사례</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact">문의</h4>
+        <ul>
+          <li><a href="#demo" data-en="Request a demo">무료 체험 신청</a></li>
+          <li><a href="#" class="footer-mail" data-en="Email us">이메일 보내기</a></li>
+          <li><a href="#team" data-en="Company">회사 소개</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p data-en="© 2026 VaeveLab. All rights reserved.">© 2026 바어브랩 (VaeveLab). All rights reserved.</p>
+      <p class="biz" data-en="VaeveLab · 2025-11-01 · Seoul">바어브랩 · 개업 2025.11.01 · 서울</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ─────────── 설정: 문의 이메일은 이 한 곳만 바꾸면 됩니다 ─────────── */
+  var CONTACT_EMAIL = 'hello@vaevelab.com';
+
+  /* ─────────── 헤더 스크롤 상태 ─────────── */
+  var header = document.getElementById('siteHeader');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ─────────── 모바일 메뉴 ─────────── */
+  var menuBtn = document.getElementById('menuBtn');
+  var panel = document.getElementById('mobilePanel');
+  var menuIcon = document.getElementById('menuIcon');
+  function setMenu(open) {
+    panel.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuIcon.innerHTML = '<use href="#' + (open ? 'i-close' : 'i-menu') + '"/>';
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!panel.classList.contains('open')); });
+  panel.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setMenu(false); });
+  });
+
+  /* ─────────── 스크롤 등장 애니메이션 ─────────── */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ─────────── 이메일 링크 ─────────── */
+  function mailtoHref(subject, body) {
+    var q = [];
+    if (subject) q.push('subject=' + encodeURIComponent(subject));
+    if (body) q.push('body=' + encodeURIComponent(body));
+    return 'mailto:' + CONTACT_EMAIL + (q.length ? '?' + q.join('&') : '');
+  }
+  var mailLink = document.getElementById('mailLink');
+  mailLink.href = mailtoHref('', '');
+  mailLink.textContent = CONTACT_EMAIL;
+  document.querySelectorAll('.footer-mail').forEach(function (a) {
+    a.href = mailtoHref('Product enquiry', '');
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    var done = function () {
+      copyBtn.textContent = '✓';
+      setTimeout(function () {
+        copyBtn.textContent = document.documentElement.lang === 'en' ? 'copied' : '복사';
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(done, done);
+    } else {
+      done();
+    }
+  });
+
+  /* ─────────── 무료 체험 신청 폼 → 메일 앱 ─────────── */
+  var form = document.getElementById('demoForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = (form.elements.name.value || '').trim();
+    var email = (form.elements.email.value || '').trim();
+    var channel = form.elements.channel.value || '';
+    var message = (form.elements.message.value || '').trim();
+
+    if (!name || !email || email.indexOf('@') < 1) {
+      var first = !name ? form.elements.name : form.elements.email;
+      first.focus();
+      first.style.borderColor = 'rgba(251,113,133,.8)';
+      return;
+    }
+    var body = [
+      '이름/브랜드: ' + name,
+      '이메일: ' + email,
+      '주력 채널: ' + channel,
+      '',
+      '만들고 싶은 영상:',
+      message || '(미기재)'
+    ].join('\n');
+
+    status.classList.add('show');
+    window.location.href = mailtoHref('[바어브랩] 무료 체험 신청 - ' + name, body);
+  });
+  form.querySelectorAll('input,textarea').forEach(function (el) {
+    el.addEventListener('input', function () { el.style.borderColor = ''; });
+  });
+
+  /* ─────────── 한/영 전환 ─────────── */
+  var langBtn = document.getElementById('langBtn');
+  var lang = 'ko';
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (!el.dataset.ko) el.dataset.ko = el.innerHTML;
+      el.innerHTML = next === 'en' ? el.dataset.en : el.dataset.ko;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function (el) {
+      if (!el.dataset.koPh) el.dataset.koPh = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', next === 'en' ? el.dataset.enPh : el.dataset.koPh);
+    });
+    document.querySelectorAll('option[data-en]').forEach(function (o) {
+      if (!o.dataset.ko) o.dataset.ko = o.textContent;
+      o.textContent = next === 'en' ? o.dataset.en : o.dataset.ko;
+    });
+    langBtn.textContent = next === 'en' ? '한국어' : 'EN';
+    langBtn.setAttribute('aria-pressed', next === 'en' ? 'true' : 'false');
+  }
+  langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'ko' : 'en'); });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "바어브랩",
+  "alternateName": "VaeveLab",
+  "description": "AI video and short-form automation platform for creators, sellers and local businesses.",
+  "foundingDate": "2025-11-01",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Seoul",
+    "addressCountry": "KR"
+  },
+  "knowsAbout": ["Generative AI", "Video automation", "Short-form content", "Cloud rendering"]
+}
+</script>
+</body>
+</html>
