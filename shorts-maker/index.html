@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>쇼츠메이커 — 전문직 숏폼 대행 워크툴 | 바어브랩</title>
+<title>쇼츠메이커 — 전문직 숏폼 대행 워크툴 | VaeveLab</title>
 <meta name="description" content="전문직 숏폼 대행을 위한 기획·대본, 촬영 가이드, 편집 브리핑, 크몽·숨고 홍보글, 문의 답변, 제안서·견적을 한 화면에서 만드는 도구입니다.">
 <style>
 /* ---------- base ---------- */
@@ -229,7 +229,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
     <div class="mark" aria-hidden="true">숏</div>
     <div>
       <strong>쇼츠메이커</strong>
-      <small>전문직 숏폼 대행 워크툴 · 바어브랩</small>
+      <small>전문직 숏폼 대행 워크툴 · VaeveLab</small>
     </div>
   </div>
   <div class="top-actions">
@@ -491,7 +491,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
             <option value="all" selected>7가지 상황 모두 만들기</option>
             <option value="price">단가·견적 문의</option>
             <option value="shooting">촬영 부담 문의</option>
-            <option value="tax">세금계산서·간이과세 안내</option>
+            <option value="tax">세금계산서 안내</option>
             <option value="monthly">월 계약 제안</option>
             <option value="revision">수정 요청·재촬영</option>
             <option value="schedule">일정·납기 문의</option>
@@ -601,7 +601,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 
   <footer class="foot">
     <span><b>쇼츠메이커</b> · 전문직 숏폼 대행 워크툴</span>
-    <span>만든 곳 <b>바어브랩</b></span>
+    <span>만든 곳 <b>VaeveLab</b></span>
     <span>입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</span>
   </footer>
 </div>
@@ -613,7 +613,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
       <button class="btn btn-ghost btn-sm" id="btnCloseModal" type="button">닫기</button>
     </header>
     <div class="modal-body">
-      <p class="hint" style="margin-bottom:14px">키가 없어도 다섯 탭 모두 기본 생성으로 바로 쓸 수 있습니다. 키를 넣으면 카드의 <b>✦ AI</b> 버튼으로 문장을 한 번 더 다듬습니다. 키는 이 브라우저에만 저장되고 바어브랩 서버로 보내지 않습니다.</p>
+      <p class="hint" style="margin-bottom:14px">키가 없어도 다섯 탭 모두 기본 생성으로 바로 쓸 수 있습니다. 키를 넣으면 카드의 <b>✦ AI</b> 버튼으로 문장을 한 번 더 다듬습니다. 키는 이 브라우저에만 저장되고 VaeveLab 서버로 보내지 않습니다.</p>
       <div class="field">
         <label for="fProvider">AI 사용</label>
         <select id="fProvider">
@@ -644,7 +644,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 <script>
 /* =========================================================
    쇼츠메이커 — 데이터 (업종·문장 은행·규정)
-   바어브랩 · 전문직 숏폼 대행 워크툴
+   VaeveLab · 전문직 숏폼 대행 워크툴
    ========================================================= */
 
 const IND = {
@@ -1190,7 +1190,7 @@ const BAN_RULES = [
     const ref = $('#p2Ref').value.trim() || `${c.ind.label} 채널의 차분한 정보형 톤`;
 
     const brief = `■ 작업지시서 — ${c.name} / ${c.topic}
-발주: 바어브랩 · 납품처: ${editor || '편집자'} (${CHANNEL[ch]}) · ${new Date().toLocaleDateString('ko-KR')}
+발주: VaeveLab · 납품처: ${editor || '편집자'} (${CHANNEL[ch]}) · ${new Date().toLocaleDateString('ko-KR')}
 
 [1] 프로젝트 개요
 · 업종: ${c.ind.label}
@@ -1251,7 +1251,7 @@ const BAN_RULES = [
 □ 금지 표현 — 치료 효과 단정, 최상급, 환자 유인 문구는 넣지 않습니다
 □ 효과음·음원 라이선스 확인`;
 
-    const firstMsg = `안녕하세요, 전문직 숏폼 대행 바어브랩입니다.
+    const firstMsg = `안녕하세요, 전문직 숏폼 대행 VaeveLab입니다.
 아래 조건으로 편집 1편 견적 문의드립니다.
 
 · 소스: 세로 1080×1920 촬영본 3~5분 (원본 그대로)
@@ -1376,7 +1376,7 @@ Q. 편집만 맡길 수 있나요?
 A. 가능합니다. 다만 이 상품은 기획·대본·검수까지 포함한 대행 상품이라, 편집만 원하시면 상담에서 범위를 줄이고 금액을 조정해 안내합니다.
 
 Q. 세금계산서 발행이 되나요?
-A. 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 필요하신 서류가 있으면 상담에서 협의해 안내합니다.
+A. 현재 세금계산서 발행이 어렵습니다. 필요하신 서류가 있으면 상담에서 협의해 안내합니다.
 
 Q. 병원·법률 광고 규제는 어떻게 처리하나요?
 A. 치료 효과 단정이나 환자 유인으로 읽힐 수 있는 표현은 대본과 자막에서 빼고 작업합니다. 확정 전에 대본을 보내고 확인을 받습니다.`;
@@ -1391,7 +1391,7 @@ Q3. 대본은 제가 써야 하나요?
 A. 아닙니다. 주제만 정해 주시면 후킹 3안과 대본, 촬영 순서를 만들어 드립니다. ${c.ind.call}이 확인하고 사실관계만 봐 주시면 됩니다.
 
 Q4. 세금계산서 발행이 되나요?
-A. 바어브랩은 간이과세자로 발행이 어렵습니다. 필요 서류가 있으면 상담에서 협의해 안내합니다.
+A. 현재 세금계산서 발행이 어렵습니다. 필요 서류가 있으면 상담에서 협의해 안내합니다.
 
 Q5. 월 단위로 계속 맡길 수 있나요?
 A. 가능합니다. 월 4편 ${p4}원, 월 8편 ${p8}원이며, 매달 마지막 주에 다음 달 주제를 함께 정합니다.`;
@@ -1407,7 +1407,7 @@ ${c.ind.label} 원장님·대표님이 직접 찍은 세로 영상으로 숏폼�
 1편은 ${p1}원(수정 ${fix}회, ${days}영업일), 월 4편은 ${p4}원입니다. 세금계산서는 발행이 어려운 대신 필요 서류를 협의해 안내합니다. 촬영 장비와 출장 촬영은 포함되지 않습니다.
 
 [첫 답장]
-안녕하세요, 바어브랩입니다. 요청서 잘 봤습니다.
+안녕하세요, VaeveLab입니다. 요청서 잘 봤습니다.
 ${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}회)에 진행합니다.
 ① 업종과 진료·업무 분야 ② 이번 달 주제 3~5개 ③ 원하시는 톤 ④ 희망 업로드일 — 네 가지만 알려주시면 오늘 안에 범위와 일정을 정리해 보냅니다.`;
 
@@ -1458,7 +1458,7 @@ ${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}
 저희가 대본과 촬영 순서를 정리해 드리고, 촬영본을 받은 뒤 편집과 검수를 맡습니다. 처음 한 편은 화면을 공유하며 함께 진행하시면 다음부터는 혼자서도 하실 수 있습니다.
 
 카메라 앞에 서는 게 부담되시면, 촬영 없이 진료실·장비 사진과 자막으로 구성하는 방식도 가능합니다. 원하시는 방향을 알려주세요.`, '"5분"이라는 구체적인 시간을 먼저 주면 부담이 줄어듭니다.'],
-      tax: ['세금계산서·간이과세 안내', `바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 이 점 먼저 말씀드립니다.
+      tax: ['세금계산서 안내', `현재 세금계산서 발행이 어렵습니다. 이 점 먼저 말씀드립니다.
 
 대신 이렇게 진행할 수 있습니다.
 · 거래명세서와 입금 확인서를 드립니다.
@@ -1550,9 +1550,9 @@ ${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}
          <tr><td>마지막 주</td><td>성과 정리 · 다음 달 주제 회의 30분</td><td>—</td></tr>`;
 
     const docHTML = `
-<div class="doc-brand">VAEVELAB · 바어브랩</div>
+<div class="doc-brand">VAEVELAB</div>
 <h1>${esc(company)} 숏폼 콘텐츠 대행 제안서</h1>
-<p class="doc-sub">${dateStr} · 제안 바어브랩 · ${esc(c.ind.label)} / ${esc(c.topic)}</p>
+<p class="doc-sub">${dateStr} · 제안 VaeveLab · ${esc(c.ind.label)} / ${esc(c.topic)}</p>
 
 <h2>1. 제안 요약</h2>
 <table>
@@ -1608,12 +1608,12 @@ ${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}
 <h2>7. 준비물</h2>
 <ul>
   <li><b>${esc(company)}</b>: 업체명과 분야, 월 주제 후보 3~5개, 촬영 공간 사진 1~2장, 로고(있으면), 원하는 톤</li>
-  <li><b>바어브랩</b>: 기획·대본, 촬영 안내, 편집 지시와 검수, 업로드 문구, 월 주제 회의</li>
+  <li><b>VaeveLab</b>: 기획·대본, 촬영 안내, 편집 지시와 검수, 업로드 문구, 월 주제 회의</li>
 </ul>
 
 <h2>8. 유의 사항</h2>
 <ul>
-  <li><b>세금계산서</b>: 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 거래명세서와 입금 확인서로 갈음하고, 필요 서류는 협의해 준비합니다.</li>
+  <li><b>세금계산서</b>: 현재 세금계산서 발행이 어렵습니다. 거래명세서와 입금 확인서로 갈음하고, 필요 서류는 협의해 준비합니다.</li>
   <li><b>광고 규제</b>: ${esc(c.ind.risk)}</li>
   <li><b>수정 범위</b>: 편당 2회. 자막 오탈자·컷 순서·BGM 교체는 포함, 대본 재구성과 재촬영은 별도 안내 후 진행합니다.</li>
   <li><b>저작권</b>: 완성 영상의 사용권은 ${esc(company)}에 있습니다. 음원·폰트는 상업적 이용이 가능한 것으로 사용합니다.</li>
@@ -1624,7 +1624,7 @@ ${c.ind.short} 숏폼 기준으로 1편 ${p1}원(${days}영업일, 수정 ${fix}
 <p>① 이 제안서에서 조정할 항목 회신 → ② 계약 기간·결제 방식 확정 → ③ 주제 회의 일정 잡기 → ④ 첫 대본 전달.</p>
 
 <div class="doc-foot">
-바어브랩 · 전문직 숏폼 대행<br>
+VaeveLab · 전문직 숏폼 대행<br>
 ${contact ? '연락처 ' + esc(contact) + ' · ' : ''}${dateStr} 작성
 </div>`;
 
@@ -1649,7 +1649,7 @@ ${contact ? '연락처 ' + esc(contact) + ' · ' : ''}${dateStr} 작성
 · 크몽 수수료는 70만 원 이하 16.4% + 결제망 3.3% + 부가세 10%로 계산했습니다. 카테고리·쿠폰에 따라 달라질 수 있습니다.
 · 편집자에게 지급하는 금액은 원천세 3.3%를 떼고 보내는 경우가 많으니, 실제 지출은 이 계산보다 조금 적을 수 있습니다.`;
 
-    const call = `${c.call}, 안녕하세요. 바어브랩 대표입니다. 30초만 말씀드리겠습니다.
+    const call = `${c.call}, 안녕하세요. VaeveLab 담당자입니다. 30초만 말씀드리겠습니다.
 
 지금 채널에 올리실 영상은 준비되어 있으신가요?
 촬영은 ${c.call}이 5분이면 끝나고, 대본과 편집은 저희가 맡습니다. 한 달 ${count}편이면 ${comma(total)}원입니다.
@@ -1678,7 +1678,7 @@ ${dateStr}
 
 [조건]
 · 표기 금액은 부가세 포함입니다.
-· 바어브랩은 간이과세자로 세금계산서 발행이 어렵습니다. 거래명세서로 갈음합니다.
+· 현재 세금계산서 발행이 어렵습니다. 거래명세서로 갈음합니다.
 · 촬영 장비·출장 촬영·광고 집행비는 포함되지 않습니다.
 · 노출 수와 유입 수치는 약속하지 않습니다.
 
@@ -1706,7 +1706,7 @@ ${dateStr}
   /* ---------- AI ---------- */
   function promptFor(kind, body) {
     const c = getCtx();
-    return `당신은 한국 전문직 숏폼 대행사 '바어브랩'의 실무 카피라이터입니다. 아래 [원문]을 다음 조건에 맞게 다듬어 주세요.
+    return `당신은 한국 전문직 숏폼 대행사 'VaeveLab'의 실무 카피라이터입니다. 아래 [원문]을 다음 조건에 맞게 다듬어 주세요.
 
 - 업종: ${c.ind.label}
 - 주제: ${c.topic}

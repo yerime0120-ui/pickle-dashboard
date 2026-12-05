@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+office.db
+.DS_Store

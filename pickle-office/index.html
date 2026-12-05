@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>피클 사무실</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #e11d48;
+    --accent-soft: #fff1f2;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --amber: #d97706;
+    --purple: #9333ea;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent-soft: #2a1219;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group h1 {
+    font-size: 1.2rem;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .poll-badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.14);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .call-pickle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 8px 13px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .board {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .board-head span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .btn-xs {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .board-row {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0;
+    border-top: 1px dashed var(--border);
+    font-size: 0.86rem;
+  }
+  .board-row:first-of-type { border-top: none; }
+  .board-tag {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    min-width: 44px;
+    text-align: center;
+  }
+  .tag-decision { background: rgba(37, 99, 235, 0.14); color: var(--blue); }
+  .tag-status { background: rgba(22, 163, 74, 0.14); color: var(--green); }
+  .tag-correction { background: rgba(217, 119, 6, 0.14); color: var(--amber); }
+
+  .board-editor {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 8px;
+    flex-direction: column;
+  }
+  .board-editor.open { display: flex; }
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field-row label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 9px 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--text);
+    color: var(--card);
+    border-color: var(--text);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+  }
+  .muted { color: var(--muted); font-size: 0.82rem; margin: 0 0 10px; }
+
+  .bot-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-top: 8px;
+    background: var(--bg);
+  }
+  .bot-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .preset-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .msg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+  .msg-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .msg-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+  }
+  .msg-sender { font-weight: 700; }
+  .msg-time { color: var(--muted); margin-left: auto; font-size: 0.72rem; }
+  .msg-body { font-size: 0.88rem; white-space: pre-wrap; word-break: break-word; }
+
+  .compose {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-primary {
+    border: none;
+    background: var(--text);
+    color: var(--card);
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .stamp-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 8px;
+    background: var(--bg);
+  }
+  .stamp-dots {
+    font-size: 1.05rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .hint-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-group">
+      <h1>🏢 피클 사무실 <small style="font-size:12px;font-weight:600;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle">Pickle Office</small></h1>
+      <span class="poll-badge" id="pollBadge">4초 폴링 연결됨</span>
+    </div>
+    <span class="poll-badge">Flask + SQLite</span>
+  </div>
+
+  <section class="board" aria-label="결정 상태 교정 보드">
+    <div class="board-head">
+      <span>📌 결정 · 상태 · 교정 3줄 보드</span>
+      <button class="btn-xs" id="toggleBoardBtn" type="button">수정</button>
+    </div>
+    <div class="board-row">
+      <span class="board-tag tag-decision">결정</span>
+      <span id="valDecision"></span>
+    </div>
+    <div class="board-row">
+      <span class="board-tag tag-status">상태</span>
+      <span id="valStatus"></span>
+    </div>
+    <div class="board-row">
+      <span class="board-tag tag-correction">교정</span>
+      <span id="valCorrection"></span>
+    </div>
+
+    <div class="board-editor" id="boardEditor">
+      <div class="field-row">
+        <label for="inDecision">결정</label>
+        <input id="inDecision" type="text">
+      </div>
+      <div class="field-row">
+        <label for="inStatus">상태</label>
+        <input id="inStatus" type="text">
+      </div>
+      <div class="field-row">
+        <label for="inCorrection">교정</label>
+        <input id="inCorrection" type="text">
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="saveBoardBtn" type="button">보드 저장</button>
+        <button class="btn-xs" id="cancelBoardBtn" type="button">닫기</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="사무실 탭">
+    <button class="tab-btn active" data-tab="map" type="button">🗺️ 사무실 지도</button>
+    <button class="tab-btn" data-tab="meeting" type="button">🏛️ 회의실</button>
+    <button class="tab-btn" data-tab="debate" type="button">💬 토론방</button>
+    <button class="tab-btn" data-tab="support" type="button">🧰 보조</button>
+  </nav>
+
+  <!-- 1. 사무실 지도 -->
+  <section class="panel active" id="panel-map">
+    <div class="grid-2" id="mapGrid"></div>
+  </section>
+
+  <!-- 2. 회의실 (4초 폴링) -->
+  <section class="panel" id="panel-meeting">
+    <div class="card">
+      <h2>🏛️ 회의실 · 원클릭 안건 프리셋</h2>
+      <p class="muted">안건을 누르면 회의실에 바로 올라가고, 4초마다 자동 동기화됩니다.</p>
+      <div class="preset-wrap">
+        <button class="preset-btn" data-preset="오늘 할 일과 열린 일 우선순위를 정리하자." type="button">📋 오늘 할 일 정리</button>
+        <button class="preset-btn" data-preset="이번 주에 진행할 작업 3가지를 정하고 담당 봇을 배정하자." type="button">🗓️ 이번 주 작업 배정</button>
+        <button class="preset-btn" data-preset="새 프로젝트 제안서의 범위와 일정을 먼저 정하자." type="button">💼 제안서 범위 결정</button>
+        <button class="preset-btn" data-preset="지난주 결과를 돌아보고 다음 실험을 하나 고르자." type="button">🎬 다음 실험 고르기</button>
+      </div>
+      <div class="msg-list" id="meetingList"></div>
+      <div class="compose">
+        <input id="meetingInput" type="text" placeholder="회의실에 남길 안건이나 지시를 입력하세요">
+        <button class="btn-primary" id="meetingSendBtn" type="button">올리기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 토론방 -->
+  <section class="panel" id="panel-debate">
+    <div class="card">
+      <h2>💬 아이디어 토론방</h2>
+      <p class="muted">찬성·보류·새 아이디어를 자유롭게 쌓아 두는 공간입니다.</p>
+      <div class="preset-wrap">
+        <button class="preset-btn" data-debate-prefix="[찬성] " type="button">👍 [찬성]</button>
+        <button class="preset-btn" data-debate-prefix="[보류] " type="button">⏸️ [보류]</button>
+        <button class="preset-btn" data-debate-prefix="[아이디어] " type="button">💡 [아이디어]</button>
+      </div>
+      <div class="msg-list" id="debateList"></div>
+      <div class="compose">
+        <input id="debateInput" type="text" placeholder="토론 의견을 입력하세요">
+        <button class="btn-primary" id="debateSendBtn" type="button">등록</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 보조 (AI 봇 호출 + 친구 초대·도장 관리 + Firebase 선택 연동) -->
+  <section class="panel" id="panel-support">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🤖 외부 AI · 봇 호출</h2>
+        <p class="muted">사무실 내 봇을 호출해 작업을 배정합니다. 호출 기록은 회의실에 남습니다.</p>
+        <div id="botCallList"></div>
+        <div style="margin-top:10px;" class="row-actions">
+          <span class="muted">메일봇 호출은 회의실 메시지로 기록되고, 실제 외부 발송은 별도 승인 후 진행합니다.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎟️ 친구 초대 · 도장 관리</h2>
+        <div class="hint-box">
+          게스트를 초대하고 출석 도장을 관리하는 자리입니다. 아래에서 게스트 도장판을 추가하고 도장을 찍어 둘 수 있습니다.
+        </div>
+        <div class="compose" style="margin-bottom:8px;">
+          <input id="inviteNameInput" type="text" placeholder="친구 이름 또는 별칭">
+          <button class="btn-primary" id="addInviteBtn" type="button">도장판 추가</button>
+        </div>
+        <div id="inviteList"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Firebase RTDB 연동 (선택)</h2>
+        <p class="muted">현재 SQLite 백엔드로 즉시 동작 중입니다. Firebase RTDB URL이 있으면 아래에 넣어 실시간 미러링을 켤 수 있어요.</p>
+        <div class="compose">
+          <input id="firebaseUrlInput" type="text" placeholder="https://프로젝트.firebaseio.com">
+          <button class="btn-primary" id="saveFirebaseBtn" type="button">연결</button>
+        </div>
+        <p class="muted" id="firebaseStatus" style="margin-top:6px;"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var state = window.initialData || {
+    board: { decision: "", status: "", correction: "", firebase_url: "" },
+    bots: [],
+    rooms: [],
+    meeting_messages: [],
+    debate_messages: [],
+    invites: []
+  };
+
+  var savedTab = sessionStorage.getItem("pickle_office_tab") || "map";
+
+  function switchTab(tabName) {
+    savedTab = tabName;
+    sessionStorage.setItem("pickle_office_tab", tabName);
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+    });
+    document.querySelectorAll(".panel").forEach(function (panel) {
+      panel.classList.toggle("active", panel.id === "panel-" + tabName);
+    });
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchTab(btn.getAttribute("data-tab"));
+    });
+  });
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function renderBoard() {
+    var b = state.board || {};
+    document.getElementById("valDecision").textContent = b.decision || "-";
+    document.getElementById("valStatus").textContent = b.status || "-";
+    document.getElementById("valCorrection").textContent = b.correction || "-";
+
+    var editorOpen = document.getElementById("boardEditor").classList.contains("open");
+    if (!editorOpen) {
+      document.getElementById("inDecision").value = b.decision || "";
+      document.getElementById("inStatus").value = b.status || "";
+      document.getElementById("inCorrection").value = b.correction || "";
+    }
+    var fbInput = document.getElementById("firebaseUrlInput");
+    if (document.activeElement !== fbInput) {
+      fbInput.value = b.firebase_url || "";
+    }
+    document.getElementById("firebaseStatus").textContent = b.firebase_url
+      ? "연결 대상: " + b.firebase_url
+      : "미연결 (로컬 SQLite 백엔드 단독 가동 중)";
+  }
+
+  function renderMap() {
+    var grid = document.getElementById("mapGrid");
+    grid.innerHTML = "";
+    var rooms = state.rooms || [];
+    var bots = state.bots || [];
+    var roomToTab = { meeting: "meeting", debate: "debate", research: "support", comms: "support" };
+
+    rooms.forEach(function (room) {
+      var card = el("div", "card");
+      var head = el("div", "row-actions");
+      head.style.justifyContent = "space-between";
+      var h2 = el("h2", "", "📍 " + room.name);
+      var goBtn = el("button", "btn-xs", "들어가기");
+      goBtn.type = "button";
+      goBtn.addEventListener("click", function () {
+        switchTab(roomToTab[room.id] || "meeting");
+      });
+      head.appendChild(h2);
+      head.appendChild(goBtn);
+      card.appendChild(head);
+      card.appendChild(el("p", "muted", room.description));
+
+      var zoneBots = bots.filter(function (b) { return b.zone === room.zone; });
+      zoneBots.forEach(function (bot) {
+        var chip = el("div", "bot-chip");
+        var left = el("div", "bot-left");
+        var dot = el("span", "dot");
+        dot.style.background = bot.color;
+        var name = el("strong", "", bot.name);
+        var badge = el("span", "badge", bot.role);
+        badge.style.background = bot.color;
+        left.appendChild(dot);
+        left.appendChild(name);
+        left.appendChild(badge);
+        var st = el("span", "muted", bot.status);
+        st.style.margin = "0";
+        chip.appendChild(left);
+        chip.appendChild(st);
+        card.appendChild(chip);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderMessages(listId, msgs) {
+    var box = document.getElementById(listId);
+    box.innerHTML = "";
+    (msgs || []).forEach(function (m) {
+      var item = el("div", "msg-item");
+      item.style.borderLeftColor = m.color || "#0f172a";
+      var meta = el("div", "msg-meta");
+      meta.appendChild(el("span", "msg-sender", m.sender));
+      var badge = el("span", "badge", m.role_badge);
+      badge.style.background = m.color || "#0f172a";
+      meta.appendChild(badge);
+      meta.appendChild(el("span", "msg-time", m.created_at));
+      item.appendChild(meta);
+      item.appendChild(el("div", "msg-body", m.content));
+      box.appendChild(item);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderSupport() {
+    var botBox = document.getElementById("botCallList");
+    botBox.innerHTML = "";
+    (state.bots || []).forEach(function (bot) {
+      var chip = el("div", "bot-chip");
+      var left = el("div", "bot-left");
+      var dot = el("span", "dot");
+      dot.style.background = bot.color;
+      var info = el("div", "");
+      var top = el("div", "row-actions");
+      top.appendChild(el("strong", "", bot.name));
+      var badge = el("span", "badge", bot.role);
+      badge.style.background = bot.color;
+      top.appendChild(badge);
+      info.appendChild(top);
+      var sub = el("div", "muted", bot.last_task);
+      sub.style.margin = "2px 0 0";
+      info.appendChild(sub);
+      left.appendChild(dot);
+      left.appendChild(info);
+
+      var btn = el("button", "btn-xs", "호출");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        apiPost("api/bots/call", { bot_id: bot.id, task: bot.role + " 점검 요청" });
+      });
+      chip.appendChild(left);
+      chip.appendChild(btn);
+      botBox.appendChild(chip);
+    });
+
+    var invBox = document.getElementById("inviteList");
+    invBox.innerHTML = "";
+    (state.invites || []).forEach(function (inv) {
+      var row = el("div", "stamp-row");
+      var top = el("div", "row-actions");
+      top.style.justifyContent = "space-between";
+      top.appendChild(el("strong", "", inv.friend_name + " (" + inv.invite_code + ")"));
+      top.appendChild(el("span", "muted", inv.stamps + " / " + inv.max_stamps));
+      row.appendChild(top);
+
+      var dotsText = "";
+      for (var i = 0; i < inv.max_stamps; i++) {
+        dotsText += i < inv.stamps ? "●" : "○";
+      }
+      row.appendChild(el("div", "stamp-dots", dotsText));
+
+      var acts = el("div", "row-actions");
+      var plus = el("button", "btn-xs", "+1 도장");
+      plus.type = "button";
+      plus.addEventListener("click", function () {
+        apiPost("api/invites/" + inv.id + "/stamp", { delta: 1 });
+      });
+      var minus = el("button", "btn-xs", "-1");
+      minus.type = "button";
+      minus.addEventListener("click", function () {
+        apiPost("api/invites/" + inv.id + "/stamp", { delta: -1 });
+      });
+      var del = el("button", "btn-xs", "삭제");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        fetch("api/invites/" + inv.id, { method: "DELETE" })
+          .then(function (r) { return r.json(); })
+          .then(applyState);
+      });
+      acts.appendChild(plus);
+      acts.appendChild(minus);
+      acts.appendChild(del);
+      row.appendChild(acts);
+      invBox.appendChild(row);
+    });
+  }
+
+  function applyState(nextState) {
+    if (!nextState || nextState.error) return;
+    state = nextState;
+    renderBoard();
+    renderMap();
+    renderMessages("meetingList", state.meeting_messages);
+    renderMessages("debateList", state.debate_messages);
+    renderSupport();
+  }
+
+  function apiPost(path, payload) {
+    return fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(applyState);
+  }
+
+  function pollState() {
+    fetch("api/state")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        applyState(data);
+        document.getElementById("pollBadge").textContent = "4초 폴링 정상";
+      })
+      .catch(function () {
+        document.getElementById("pollBadge").textContent = "오프라인/읽기모드";
+      });
+  }
+
+  document.getElementById("toggleBoardBtn").addEventListener("click", function () {
+    document.getElementById("boardEditor").classList.toggle("open");
+  });
+  document.getElementById("cancelBoardBtn").addEventListener("click", function () {
+    document.getElementById("boardEditor").classList.remove("open");
+  });
+  document.getElementById("saveBoardBtn").addEventListener("click", function () {
+    apiPost("api/board", {
+      decision: document.getElementById("inDecision").value,
+      status: document.getElementById("inStatus").value,
+      correction: document.getElementById("inCorrection").value
+    }).then(function () {
+      document.getElementById("boardEditor").classList.remove("open");
+    });
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      apiPost("api/messages", {
+        room_type: "meeting",
+        sender: "운영자",
+        role_badge: "안건 프리셋",
+        color: "#0f172a",
+        content: btn.getAttribute("data-preset")
+      });
+    });
+  });
+
+  document.getElementById("meetingSendBtn").addEventListener("click", function () {
+    var inp = document.getElementById("meetingInput");
+    var val = inp.value.trim();
+    if (!val) return;
+    inp.value = "";
+    apiPost("api/messages", {
+      room_type: "meeting",
+      sender: "운영자",
+      role_badge: "운영자",
+      color: "#0f172a",
+      content: val
+    });
+  });
+
+  document.querySelectorAll("[data-debate-prefix]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var inp = document.getElementById("debateInput");
+      inp.value = btn.getAttribute("data-debate-prefix") + inp.value;
+      inp.focus();
+    });
+  });
+
+  document.getElementById("debateSendBtn").addEventListener("click", function () {
+    var inp = document.getElementById("debateInput");
+    var val = inp.value.trim();
+    if (!val) return;
+    inp.value = "";
+    apiPost("api/messages", {
+      room_type: "debate",
+      sender: "운영자",
+      role_badge: "운영자",
+      color: "#0f172a",
+      content: val
+    });
+  });
+
+  document.getElementById("addInviteBtn").addEventListener("click", function () {
+    var inp = document.getElementById("inviteNameInput");
+    var val = inp.value.trim();
+    if (!val) return;
+    inp.value = "";
+    apiPost("api/invites", { friend_name: val, max_stamps: 5 });
+  });
+
+  document.getElementById("saveFirebaseBtn").addEventListener("click", function () {
+    var url = document.getElementById("firebaseUrlInput").value.trim();
+    apiPost("api/board", { firebase_url: url });
+  });
+
+  switchTab(savedTab);
+  applyState(state);
+  pollState();
+  setInterval(pollState, 4000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) pollState();
+  });
+})();
+</script>
+</body>
+</html>

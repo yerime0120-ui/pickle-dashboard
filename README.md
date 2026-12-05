@@ -1,39 +1,61 @@
-# AI 비서실 · 현황판
+# AI Builder Portfolio — @yerime0120-ui
 
-휴대폰 홈 화면에 앱처럼 띄워 쓰는 1인 현황판입니다. 정적 HTML 한 장이라 서버가 필요 없고,
-`data.json` 한 파일만 바꾸면 화면 내용이 바뀝니다.
+Four small web tools that I briefed, prototyped, tested and shipped with an AI pair builder.
+No build step, no framework, no team: every project here runs from plain files.
 
-- 주소: `https://yerime0120-ui.github.io/pickle-dashboard/` (GitHub Pages, `main` 브랜치 `/`)
-- 홈 화면 추가: iOS Safari는 공유 → **홈 화면에 추가**, Android Chrome은 ⋮ → **홈 화면에 추가**
+**Live portfolio:** https://yerime0120-ui.github.io/pickle-dashboard/
 
-## 구성
+| Project | What it is | Type | Link |
+| --- | --- | --- | --- |
+| **Apartment Auction Bid Calculator** | Paste a Korean court-auction listing → recommended bid, expected net profit, acquisition tax, ROI, and a printable A4 bid sheet | Live web app (single HTML) | [`./auction-calculator/`](./auction-calculator/) |
+| **Shorts Maker** | Five-tab workbench for short-form video: hooks, script, editor brief, marketplace copy with a banned-word check, replies, quotes | Live web app (single HTML) | [`./shorts-maker/`](./shorts-maker/) |
+| **Service Landing Page Template** | Bilingual (KO/EN) one-file landing page with hero, pipeline, pricing, FAQ and a demo-request form | Live demo (static HTML) | [`./landing-page/`](./landing-page/) |
+| **Pickle Office** | Flask + SQLite multi-agent workspace: three-line decision board, meeting/debate rooms, guest stamp board, 4-second polling | Open source (Python) | [`./pickle-office/`](./pickle-office/) |
 
-| 경로 | 내용 |
-| --- | --- |
-| `index.html` | 현황판 화면 (fetch 실패 시 내장 스냅샷으로도 표시) |
-| `data.json` | 화면에 들어가는 모든 데이터 — **이 파일만 갱신하면 됩니다** |
-| `manifest.json` / `sw.js` | 홈 화면 앱 설치, 오프라인 캐시 |
-| `icons/` | 앱 아이콘 (192/512/maskable/apple-touch) |
-| `auction-calculator/` | 아파트 경매 입찰가 계산기 |
-| `shorts-maker/` | 전문직 숏폼 쇼츠메이커 |
-| `landing-page/` | 바어브랩 서비스 소개 랜딩 |
+## How I build
 
-## data.json 갱신 방법
+1. **Start from a real job** — a bid I had to place, a video I had to deliver, a page I had to ship.
+2. **Prototype in conversation** — describe the screen, data and rule to an AI assistant; iterate on the working prototype until the numbers and wording are right.
+3. **Test, then publish** — click through every state, check edge cases with real inputs, then ship on GitHub Pages (or run the Flask app locally).
 
-`tools/update_data.py`가 부분 패치를 받아 `data.json`을 갱신하고, 원하면 커밋·푸시까지 합니다.
+## Structure
 
-```bash
-# 시세만 갱신하는 예
-python3 tools/update_data.py --patch '{"price":{"card":2677810,"cash":2379000,"checked_at":"2026-12-01 10:30"}}' --push
-
-# 브리핑만 갱신하는 예
-python3 tools/update_data.py --patch '{"weather":{"current":3,"high":9,"low":-2},"culture":{"name":"국립현대미술관 서울"}}' --push
+```
+.
+├── index.html              portfolio hub (this site's front page)
+├── auction-calculator/     apartment auction bid calculator        — single HTML file
+├── shorts-maker/           short-form script & delivery workbench   — single HTML file
+├── landing-page/           bilingual service landing page           — single HTML file
+├── pickle-office/          multi-agent workspace                    — Flask + SQLite + one HTML page
+└── assets/shots/           screenshots used by the hub
 ```
 
-값은 부분만 넣으면 되고(깊은 병합), `generated_at`·`generated_label`은 자동으로 현재 시각(KST)으로 바뀝니다.
-푸시 후 1~2분이면 GitHub Pages에 반영되고, 이미 열려 있는 화면은 상단 ↻ 버튼으로 새로 받아옵니다.
+## Run locally
 
-## 이 저장소의 규칙
+```bash
+# static apps: serve the repository root and open http://127.0.0.1:8000/
+python3 -m http.server 8000
 
-이 저장소는 **공개**입니다. 전화번호·주소·계좌·사업자등록번호·실명 같은 개인정보는 넣지 않습니다.
-하위 웹툴도 공개용 사본에서 해당 정보를 마스킹해 두었습니다.
+# the Flask workspace
+cd pickle-office
+python3 -m pip install -r requirements.txt
+python3 -m flask --app app run --port 5000
+```
+
+Each static tool also works by opening its `index.html` directly from disk — no connection needed.
+
+## Stack
+
+- **Front-end:** vanilla HTML / CSS / JavaScript, one file per tool, zero dependencies
+- **Back-end:** Python 3 · Flask · SQLite (stdlib) · optional Firebase Realtime Database mirror
+- **Hosting:** GitHub Pages for the static apps
+- **Also used:** print / PDF styling, text parsing, `localStorage`, `fetch` polling, KO ⇄ EN language toggle
+
+## Demo data
+
+All names, addresses, phone numbers, business details and sample listings in these demos are
+placeholders or synthetic examples. No real person, client or record is included.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
